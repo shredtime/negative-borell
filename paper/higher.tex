@@ -1,0 +1,91 @@
+\section{Dimensions six and higher}\label{sec:large}
+Use $c_0=c_1=2$ in \eqref{eq:twolow}. Fix $r,y$. Write $o,e$ for the odd and even
+parts of $F$ in $\omega$ alone. Since $|F(\omega)|=|F(-\omega)|=1$,
+we have $o\cdot e=0$ and $|o|^2+|e|^2=1$ pointwise. Set
+\[
+ b=\E_\omega e,\qquad u=|b|^2,\qquad
+ T=\E_\omega|o-A\omega|^2,\qquad R=\E_\omega|e-b|^2 .
+\]
+The squared angular residual is $T+R+u$. By \eqref{eq:higher} and
+\eqref{eq:twolow} the total lower bound for $Q$ is
+\begin{equation}\label{eq:large}
+ \int W\big(2(k-4)T+2(k-1)R\big)+\int(G-sV_{0,2})u .
+\end{equation}
+
+\subsection{A gamma comparison for dimension at least seven}
+Let $Y,Y'$ be independent unit-scale gammas of shape $1/2$.
+Their sum has shape one. By
+$(1-a-b)_+\le(1-a)_+(1-b)_+$ for $a,b\ge0$ and Cauchy--Schwarz,
+\[
+ V_{0,2}\le\left[\E(1-Y/z)_+^{(k-4)/2}\right]^2
+ \le\E(1-Y/z)_+^{k-4}\le G.
+\]
+The last step uses $k-4\ge(k-1)/2$. This already proves
+$Q\gtrsim\int [w(T+R)+tGu]$ by Section~\ref{sec:weights}.
+
+To recover the stronger weight on the mean, let $O$ be an orthogonal
+polar factor of $A$. On $1\le r\le2$ the preceding estimate gives
+$t\E_\omega(|A\omega|-1)^2\lesssim Q$, since $|F|=1$. Hence
+$t\|A-O\|_{\rm F}^2\lesssim Q$. Indeed for $H=A^{\mathsf T}A-I$,
+\[
+ \E_\omega(\omega^{\mathsf T}H\omega)^2
+ =\frac{2\|H\|_{\rm F}^2+(\operatorname{tr}H)^2}{k(k+2)}
+\]
+and $|A\omega|+1\le\sqrt k+1$. Each singular value $\sigma$
+satisfies $|\sigma-1|\le|\sigma^2-1|$.
+
+When $u>0$ put $n=b/\sqrt u$. Pointwise $e\cdot o=0$ and
+$|o|\le1$, hence $u\|n\cdot o\|_2^2\le R$ in angular norm. Since
+$\|n\cdot O\omega\|_2=1/\sqrt k$, the triangle inequality gives
+$\sqrt{u/k}\le\sqrt R+\sqrt T+\|A-O\|_{\rm F}$.
+Squaring and integrating with $W$, using $\int W\lesssim t$, proves
+\eqref{eq:target} for $k\ge7$.
+
+\subsection{Dimension six}
+Abbreviate $V_\ell=V_{\ell,2}$. At $k=6$ the powers in the last step of the preceding
+gamma comparison are in the wrong order. We will use the weaker bound
+\[
+                        V_0-G\le W .
+\]
+To prove this, note that
+\[
+ V_0=1-1/z+e^{-z}/z,\qquad
+ G\ge1-\frac5{4z}+\frac{45}{32z^2}-\frac{15}{16z^3}.
+\]
+Use $(1-v)_+^{5/2}\ge1-5v/2+15v^2/8-v^3/2$ for $v\ge0$.
+The binomial coefficients including their signs from degree
+three on sum to $-3/8$ and are negative. Beyond one the lower
+polynomial is negative and decreasing.
+On $(0,3/2]$ the logarithmic derivative of $G/V_0$ is at most
+$-1/(2z)+1/3$ by the integral formula, since the mean of $u$
+with density proportional to $(1-u)e^{-zu}$ is at most $1/3$.
+At $3/2$ we have $G\ge37/72>1/2>V_0$.
+On $[3/2,2]$ we have $z^2(G-V_0)\ge45/32-z/4-15/(16z)-ze^{-z}>0$
+by concavity of the first three terms and $ze^{-z}\le1/e<3/8$.
+For $z\ge2$, use $V_1\ge1-9/(4z)$ by convexity to obtain
+$z^2(G+W-V_0)\ge27/32-15/(16z)-ze^{-z}>0$.
+This completes the comparison.
+
+Normalize the law of $(r,y)$ with weight $W$. The radial law becomes
+$\chi_4$ tilted by the increasing function $V_1$, so $r^2$ stochastically
+dominates $\chi_4^2$. The pointwise orthogonality of $o,e$ now matters. If the spherical
+mean $b$ is large, either $o$ is small along $b$ or the fluctuations
+$e-b$ must be large. Appendix~\ref{app:six} quantifies this alternative
+and proves that under this law
+\[
+               \E[4T+10R+(r^2-1.001)u]\ge0.
+\]
+The key point is that the same $A$ occurs on every sphere.
+For $\eta=2s^2/(1+s)$ we have
+\[
+ G-sV_0\ge [(1-s)(4z+4)-s]W
+  =\left[\eta(r^2-1)+\frac{(1-s)(3s+4)}{1+s}\right]W .
+\]
+Use a fraction $0.9999\,\eta$ of the forms for $T,R$ in
+\eqref{eq:large} and group the resulting bound with
+$0.9999\,\eta(r^2-1.001)Wu$. Its integral is nonnegative.
+Since $\eta\le1$, a fraction at least $10^{-4}$ of the actual
+forms for $T,R$ remains available and controls their $w$ norms.
+The remaining multiplier on $u$ is at least
+$\eta(0.0001r^2+0.0008999)W\gtrsim w$.
+This proves Proposition~\ref{prop:target} in dimension six.

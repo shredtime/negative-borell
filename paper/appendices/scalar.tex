@@ -1,0 +1,112 @@
+\clearpage
+\section{Scalar comparisons through 0.98050}\label{sec:radialnew}
+This appendix and the next concern $k=5$. In these two appendices $D$ denotes the half-dimension. The index $n$ below records
+which term of the angular kernel series was chosen.
+\subsection{A tridiagonal lower bound}
+Write $D=5/2$, $a=D-1/2$, $p=s^2$, $t=1-p$ and $v=r^2/(2t)$.
+Use $\E_n$ for integration in $v$ under the gamma probability
+of shape $a+n$ and scale one. Put
+\[
+ H(v)=\sqrt v\,h(\sqrt{2tv}),\quad u_n=\E_n H,\quad
+ q_n=\frac{(a)_n^2p^n}{(D)_n n!},\quad
+ D_n=\frac{n+a}{n+D},\quad L_n=(n+a)D_n.
+\]
+For $C=t^D(\Gamma(a)/\Gamma(D))^2$ the angular series gives
+\[
+  \langle h,K_0 h\rangle=C\sum q_n u_n^2,\qquad
+  \int Gh^2\,d\nu_5=s C\sum q_n D_n\E_n H^2.
+\]
+Indeed the degree-zero joint radial measure is a mixture of
+independent gamma pairs in $v,v'$ of shape $n+D$, with weights
+$t^D(D)_np^n/n!$. In degree one each term acquires the factor
+$s\sqrt{vv'}/(n+D)$. Integrating the other radius gives the
+second formula. Both extend to finite weighted norm by truncation,
+using $D_n$ bounded below and Cauchy--Schwarz.
+
+Since $\operatorname{Cov}_n(v,H)=(n+a)(u_{n+1}-u_n)$, the
+test deficit $(\int Gh^2-s^d\langle h,K_0h\rangle)/(sC)$
+is bounded below by
+\begin{equation}\label{eq:jac}
+ \sum_{n\ge0}q_n\{L_n(u_{n+1}-u_n)^2+(D_n-\theta)u_n^2\},
+       \qquad \theta=s^{d-1}.
+\end{equation}
+For $d=1$ we can require $u_j=0$ for any one chosen $j$,
+simultaneously for all exterior linear modes. Indeed the moment
+uses the weight $w(r)=v^j e^{-pv}$ against $\nu_5$, up to a
+constant, so apply Lemma~\ref{lem:framechoice} to the odd part.
+This allows the index to depend on the correlation.
+
+On each interval of free indices seek $b_n>0$ with
+\begin{equation}\label{eq:diffsup}
+   L_n(b_n-b_{n+1})+\frac n p(b_n-b_{n-1})+(D_n-\theta)b_n\ge0 ,
+\end{equation}
+using zero at a deleted index and omitting the backward term at
+zero. Since $q_n L_n/q_{n+1}=(n+1)/p$, expansion of
+\eqref{eq:jac} gives the sum of the left sides of
+\eqref{eq:diffsup} times $q_n u_n^2/b_n$ and nonnegative edge
+terms $q_nL_n b_n b_{n+1}(u_n/b_n-u_{n+1}/b_{n+1})^2$ on
+free edges. This holds first on finite supports. Cut off linearly
+between $M$ and $2M$ and pass by Fatou. The cutoff error tends to
+zero by $\sum q_nu_n^2<\infty$, $L_n=O(n+1)$ and finite difference
+energy from the variance bound. Thus one strict index on each
+component suffices for positivity unless all $u_n$ vanish,
+in which case the original deficit is positive for nonzero $h$.
+
+\subsection{The rational comparisons}
+For a forward step solving \eqref{eq:diffsup} at equality put
+\[
+ R_n=\frac{b_{n+1}}{b_n}-1
+     =\frac{(n/p)r_n+D_n-\theta}{L_n},\qquad
+ r_{n+1}=\frac{R_n}{1+R_n}.
+\]
+Start with $r_0=0$, or with $r_{j+1}=1$ to the right of a deletion.
+
+Write $p_0=4/5$ and $p_1=(1961/2000)^2$. The following finite
+steps use rational arithmetic in \texttt{lower.py}.
+
+\paragraph{Exterior degrees at least three.}
+It suffices to take $\theta=p$. For $p\le p_0$ use $D_n\ge p_0$,
+strict for $n>0$, together with the difference term.
+At $p=p_1$ the recursion has $R_n>-1$ through $N=205$ with
+$R_N>1/8000$ and $D_N>p_1$. Continue constantly from $N$,
+giving strictness there and on the increasing $D_n$ tail.
+To pass to smaller $p$ we compare the forms themselves. On a
+finite support put $z_n=\sqrt{q_n}u_n$ with $\sum z_n^2=1$.
+Then \eqref{eq:jac} becomes
+\[
+ J_p(z)=\sum_n (L_n+D_n+n/p-p)z_n^2
+   -2\sum_n\sqrt{(n+1)L_n/p}\,z_nz_{n+1}.
+\]
+Let $A=\sum n z_n^2$, $C_*=a^2/D$. Since
+$L_n=n+D-1+1/(4(n+D))\le n+C_*$, Cauchy--Schwarz gives
+\[
+ p^2 J'_p(z)\le-A-p^2+\sqrt{pA(A+C_*)}.
+\]
+The right side is nonpositive if $C_*\le2p(1+\sqrt{1-p})$,
+since then
+\[
+ (A+p^2)^2-pA(A+C_*)
+ =(1-p)A^2+p(2p-C_*)A+p^4\ge0.
+\]
+
+For $p_0\le p\le p_1$ we have $C_*=8/5\le2p$. Hence
+$J_p\ge J_{p_1}$. Apply the same cutoffs to $z$ in both forms
+and Fatou to the nonnegative terms at $p_1$ to retain strictness.
+
+\paragraph{Exterior degree one.}
+Here $\theta=1$. Use $(j,N)=(1,12)$ on $0<p\le p_0$ and
+$(j,N)=(9,81)$ on $p_0\le p\le p_1$.
+For $j=1$ the single left inequality is strict.
+For $j=9$ at $p_0$ the recursion has $-1<R_n<0$ through $n=8$.
+Setting $b_9=0$ makes the last comparison strict. Increasing $p$
+preserves the inequalities since this sequence decreases.
+On the right at each upper endpoint the slopes are positive through
+$N$, with $R_N>1/(N+1)$ and $N(1/p-1)\ge5/2$.
+Continue proportionally to $n+1$ from $N$, gaining strictness at
+the join. On this tail the left side of \eqref{eq:diffsup}, up to the
+positive proportionality factor, is
+\[
+ n(1/p-1)-3/2-\frac{2n+3}{4(n+5/2)}>0 .
+\]
+Decreasing $p$ preserves the right comparisons since the sequence
+increases. This proves both strict scalar bounds.

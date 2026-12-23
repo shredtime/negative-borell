@@ -1,0 +1,59 @@
+% Build from the paper directory with Tectonic or XeLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,top=1.07in,bottom=1.05in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,titlesec,fancyhdr,microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152D42}
+\definecolor{jade}{HTML}{006A63}
+\definecolor{shade}{HTML}{486175}
+\definecolor{rulegrey}{HTML}{B1C6C8}
+\hypersetup{colorlinks=true,urlcolor=jade,citecolor=jade,linkcolor=jade,
+  pdftitle={The negative vector-valued Borell inequality in dimensions five and higher},
+  pdfauthor={Tyler Mills},
+  pdfsubject={Gaussian noise stability, equality and quantitative stability},
+  pdfkeywords={Borell inequality, Gaussian noise stability, spherical harmonics},
+  bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=true,
+  pdfdisplaydoctitle=true}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.4pt plus 0.6pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade}GAUSSIAN NOISE STABILITY}
+\fancyhead[R]{\small\sffamily\color{shade}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyfoot[L]{\footnotesize\sffamily\color{shade}Tyler Mills\quad / \quad Preprint 1.0.0\quad / \quad 23 December 2026}
+\fancyfoot[R]{\small\bfseries\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\color{rulegrey}\hrule width\headwidth height\headrulewidth}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{jade}\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{jade}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt}{4pt}
+\newtheoremstyle{res}{8pt}{8pt}{\itshape}{}{\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{res}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Frob}{\mathrm F}
+\newcommand{\ind}{\mathbf 1}
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+\input{introduction}
+\input{reduction}
+\input{radial}
+\input{higher}
+\input{five}
+\input{stability}
+\appendix
+\input{appendices/six}
+\input{appendices/scalar}
+\input{appendices/moments}
+\input{appendices/radial-bounds}
+\input{appendices/angular}
+\input{references}
+\end{document}

@@ -1,0 +1,228 @@
+\section{Coupled moment estimates}
+\label{sec:interior5}
+For $0.98050\le s\le0.99310$ we keep the mixing index of the
+gamma representation as an extra variable. It allows losses in
+the angular mean at small indices to be paid for by other angular
+terms at large indices, through one matrix shared by all indices.
+
+\subsection{Two radial comparisons}
+Use $p=s^2$, $t=1-p$, $v=r^2/(2t)$ and the notation of
+Appendix~\ref{sec:radialnew} with $a=2$ and $D=5/2$.
+Introduce positive measures $W_n$ on the radius by
+\[
+  \int h\,dW_n=\frac{sC}{4}q_nD_n\E_{n+1}h,
+  \qquad \mathcal W=\sum_{n\ge0}W_n .
+\]
+Here and below the radius in a gamma expectation is $\sqrt{2tv}$.
+The degree-one joint measure is the mixture of independent
+gamma pairs of shape $n+3$ with masses $sC q_nD_n(n+2)$.
+Consequently
+\[
+ G\,d\nu_5=\sum_n4(n+2)W_n,\qquad
+ \mathcal W=W\,d\nu_5=\tfrac t2 K_1(r^{-2})\,d\nu_5.
+\]
+Choose integers $i<j$ as specified below and put
+\[
+ (\lambda_n,\beta_n)=
+ \begin{cases}
+ (9/10,19/5)&n<i,\\
+ (0,2)&i\le n<j,\\
+ (-16/5,16/5)&j\le n.
+ \end{cases}
+ \qquad dB_*=\sum_n\beta_n\,dW_n .
+\]
+For angular degree $\ell$ and exterior degree $d$ write
+$Q_{\ell,d}(h)=\int Gh^2\,d\nu_5-s^d\langle h,K_\ell h\rangle$.
+We claim
+\begin{align}
+ Q_{0,d}(h)&\ge-\sum_n\lambda_n\int h^2\,dW_n
+                  &&(d=1,3,5,\ldots),\label{eq:zero5i}\\
+ Q_{1,d}(h)&\ge\int h^2\,dB_*
+                  &&(d=0,2,4,\ldots).\label{eq:one5i}
+\end{align}
+At $d=1$ impose $\E_J(\sqrt v\,h)=0$ for a single $J$,
+and at $d=0$ impose $\int h\,dB_*=0$.
+Each inequality has a uniform positive margin times
+$\int Gh^2\,d\nu_5$.
+
+Here are the details of the verification. Write $\theta=1$
+for the lowest exterior degree in each row and $\theta=p$ for
+the next. The remaining degrees follow by form positivity.
+In the first row use $u_n=\E_n(\sqrt v\, h)$ and in the second
+use $u_n=\E_{n+1}h$. Applying the conditional variance bound of
+Appendix~\ref{sec:radialnew}, the left side minus the right
+side, divided by $sC$, is bounded below by
+\[
+ \sum_n m_n\left[L_n(u_{n+1}-u_n)^2+(\rho_n-\theta)u_n^2\right].
+\]
+The coefficients and the backward rate $C_n/p=m_{n-1}L_{n-1}/m_n$
+are
+\[
+\begin{array}{c|cc}
+ &\ell=0&\ell=1\\ \hline
+ m_n&q_n&q_nD_n(n+2)\\[2pt]
+ \rho_n&\dfrac{n+2+\lambda_n/4}{n+5/2}&1-\dfrac{\beta_n}{4(n+2)}\\[6pt]
+ L_n&(n+2)\rho_n&(n+3)\rho_n\\[2pt]
+ C_n&n\left(1+\dfrac{\lambda_{n-1}}{4(n+1)}\right)
+     &\dfrac{n(n+5/2)}{n+2}\rho_{n-1}
+\end{array}
+\]
+with $C_0=0$. In particular the second row of the comparison
+uses the covariance with $v$ for shape $n+3$.
+At $\theta=1$ first impose a deletion $u_J=0$ in each
+comparison, allowing different indices. The first constraint
+is exactly the one required, enforced by Lemma~\ref{lem:framechoice}.
+In the second comparison write $Q_*(h)=Q_{1,0}(h)-\int h^2\,dB_*$.
+For $\int h\,dB_*=0$ let $b=\E_{J+1}h$. Then
+$Q_*(h)=Q_*(h-b)+b^2\int dB_*$ since $K_1 1=G$.
+This transfers strict positivity from the deletion to the stated
+centering condition.
+
+The following table lists consecutive right endpoints in units
+of $10^{-6}$ starting at $980500$. All computations below are
+reproduced by \texttt{interior5.py} using integers and fractions.
+\begin{center}
+\begin{tabular}{rrr@{\qquad\qquad}rrr}
+\toprule
+right & $i$ & $j$ & right & $i$ & $j$\\
+\midrule
+985000&5&46 &992000&12&96\\
+987000&5&64 &992250&12&102\\
+988000&5&68 &992500&13&106\\
+989000&6&74 &992700&14&108\\
+990000&8&80 &992900&14&114\\
+991000&11&74 &993000&14&116\\
+991500&10&92 &993100&14&126\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On the squared interval $[p_-,p_+]$ use the positive
+supersolution argument of \eqref{eq:diffsup}. Start at $r_0=0$
+and step by
+\[
+ R_n=\frac{C_nr_n/p+\rho_n-\theta}{L_n},\qquad
+ r_{n+1}=\frac{R_n}{1+R_n}.
+\]
+Round both outputs down in units of $10^{-24}$, using
+$p_-$ in the denominator for negative $r_n$, $p_+$ otherwise,
+and the largest $\theta$. These are lower bounds for the
+forward ratios because both steps are increasing in the incoming
+variable whenever $R_n>-1$. For $\theta=p$ the steps satisfy
+$R_n>-1$ until an $N\ge j$ with $R_N>0$ and $\rho_N>p_+$.
+Continue the exact supersolution constantly from $N$, as $\rho_n$
+is increasing on this tail. For $\theta=1$ delete the first
+index where the rounded $R_J\le-1$. The left comparison is
+strict at $J-1$ on setting the deleted value to zero. Restart
+at $r_{J+1}=1$ and step with $R_n>-1$ through an $N\ge j$
+with $R_N>1/(N+1)$ and $N(1/p_+-1)\ge6$. Continue proportionally
+to $n+1$ from $N$. Indeed on this tail $C_n\ge n-4/5$ for
+$n>j$, $L_n\le n+3$, and $(\rho_n-1)(n+1)\ge-13/10$.
+Hence $C_n/p-L_n+(\rho_n-1)(n+1)>0$ for $n>N$.
+All terminal indices are at most $431$.
+The same edge expansion as for \eqref{eq:jac} gives strict
+positivity on each nonzero argument, including when all moments
+vanish since $\inf_n\rho_n>0$.
+
+For uniformity, the multiplier of the modified form divided by
+$G$ is bounded above and away from zero by the bounds on $\rho_n$.
+It varies continuously in $s$ at each positive radius, by the
+gamma series. Conjugate by the square root of this multiplier
+and that of $G$. The resulting kernel is compact and norm
+continuous by the weighted compactness in
+Section~\ref{sec:five} and bounded strong convergence
+of the extra multiplication operators. The deleted moment
+functionals vary continuously in the conjugated norm by dominated
+convergence. Thus strict positivity gives a uniform gap on each
+closed interval. The centering transfer preserves a uniform gap
+by the triangle inequality since $\int dB_*$ has a positive
+minimum there.
+
+\subsection{Paying for the angular mean}
+For odd unit maps choose the plane as above and take $A\omega$
+to be the projection onto constant matrices times $\omega$ for
+the radial weight $B_*$ and the usual angular and exterior laws.
+Subtracting $A\omega$ leaves $\int G|F|^2-\langle F,T_sF\rangle$
+unchanged. Use the notation $o,e,b,u,R,T,M,L,h,d$ of the
+angular estimate in Appendix~\ref{app:six}, now with
+$M^2=\|A\|_{\rm F}^2/5\le1$, $L=1-M^2$, $h$ the least singular
+value and $d=M^2-h^2$.
+For all remaining even angular degrees Schur with $r^{-1}$
+gives $G-srK_2(r^{-1})=8W$ by the Laplace formula
+in Section~\ref{sec:weights}. For odd degrees
+at least three $K_3 1\le srK_2(r^{-1})$ by the same formula.
+These blocks also have a uniform positive gap in the
+$G$ norm by ordinary Schur for positive exterior degrees
+and compactness for $K_3$, since $K_3 1<G$. Thus we may use
+a coefficient of $7.99$ in place of $8$ and retain a uniform
+positive margin in the $G$ norm by convex combination.
+
+By \eqref{eq:zero5i}--\eqref{eq:one5i} and Parseval it remains
+to bound from below the sum of the integrals against $W_n$
+and the exterior law of
+\[
+                 S_n=\beta_n T+7.99R-\lambda_n u.
+\]
+For $n\ge j$ the reverse triangle inequality gives
+\[
+ S_n\ge\tfrac{16}5 \E_\omega(|A\omega|-1)^2
+       \ge \tfrac{32}{45}(L^2+d^2/14).
+\]
+Indeed average the four larger squared singular values by Jensen
+as in \eqref{eq:positive6}. Then $v_*=|A\omega|^2$ has mean
+$M^2$, variance $d^2/14$ and maximum at most $5/4$, so
+$(1+\sqrt{v_*})^2\le9/2$. For $i\le n<j$ apply the reverse
+triangle inequality instead to $(o,e)$ and $(A\omega,b)$,
+using $|o|^2+|e|^2=1$. After the same averaging
+$v_*+u\le9/4$, giving
+\[
+ S_n\ge 2\E_\omega(\sqrt{|A\omega|^2+u}-1)^2
+          \ge \tfrac{8}{25}\,d^2/14 .
+\]
+Write $a_0,a_1,a_2$ for the masses of the three successive
+ranges. Then
+\[
+ \tfrac{32}{45}a_2\ge4a_0,\qquad
+ \tfrac{32}{45}a_2+\tfrac8{25}a_1\ge7a_0.
+\]
+For verification the ratios $a_1/a_0,a_2/a_0$ increase in $p$
+by termwise cross multiplication. At $p_-$ start the masses
+at one and multiply by $p_-(n+2)(n+3)/((n+1)(n+7/2))$ from
+$n$ to $n+1$. Round each step outward in units of $10^{-24}$
+and discard indices above $1000$ in the numerators.
+
+Finally for $n<i$ put $\alpha=19/5$, $\lambda=9/10$.
+If $u>0$ put $q=\|o\cdot b/\sqrt u\|_2$ in angular norm.
+Projecting $b/\sqrt u$ onto $o^\perp$ pointwise and applying
+Cauchy--Schwarz gives $u\le(u+R)(1-q^2)$ since $|o|\le1$.
+Hence $7.99R-\lambda u\ge-B(u+R)$ with
+$B=(\lambda-(7.99+\lambda)q^2)_+$. Exactly the two quadratic
+minimizations of \eqref{eq:negative6} give
+\[
+ -S_n\le\frac{B(\alpha L+B)
+       -(\alpha h/\sqrt5-(\alpha+B)q)_+^2}{\alpha+B}.
+\]
+We claim $-S_n\le4L^2+d^2/2$, immediate if $u=0$ or $B=0$.
+Set $D_*=\alpha+B$ and $\tau=0.3+0.2B$. Use
+$(x-y)_+^2\ge\tau x^2-\tau y^2/(1-\tau)$
+for nonnegative $x,y$ and substitute $h^2=1-L-d$. Completing
+squares in $L,d$ proves the claim provided, with $U=\tau\alpha^2/5$,
+\[
+ B^2-U+\frac{\tau D_*^2 q^2}{1-\tau}
+       +\frac{(\alpha B+U)^2}{16D_*}+\frac{U^2}{2D_*}<0.
+\]
+Call the left side $E$. For $B>0$ we have
+$q^2=(0.9-B)/8.89$. Set $B=0.9x/(1+x)$. Then
+$-(1+x)^7 D_*(1-\tau)E$ is a polynomial with strictly positive
+coefficients. In ascending order their values multiplied by $1000$
+and rounded down are
+\[
+ 342,\quad2678,\quad7130,\quad8426,\quad4286,\quad636,\quad139,\quad157 .
+\]
+This follows by expansion, also checked by exact interpolation
+in \texttt{interior5.py}. The leading coefficient covers $B=0.9$.
+Summing the three ranges proves the required nonnegativity.
+
+The reserved margins give $Q\gtrsim\int G|F-A\omega|^2$
+uniformly on these intervals. Since $w\le2G$, this proves
+\eqref{eq:target} in the middle range.

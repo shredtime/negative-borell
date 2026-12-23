@@ -1,0 +1,24 @@
+cff-version: "1.2.0"
+message: "Please cite the preprint for the mathematical results. For a computational replay, also identify the version of the verification programs."
+title: "Verification programs for The negative vector-valued Borell inequality in dimensions five and higher"
+type: software
+authors:
+  - given-names: "Tyler"
+    family-names: "Mills"
+version: "1.0.0"
+keywords:
+  - "Gaussian noise stability"
+  - "vector-valued Borell inequality"
+  - "spherical harmonics"
+  - "quantitative stability"
+  - "computer-assisted proof"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "The negative vector-valued Borell inequality in dimensions five and higher"
+  authors:
+    - given-names: "Tyler"
+      family-names: "Mills"
+  year: 2026
+  version: "1.0.0"
+  filename: "negative-borell.pdf"

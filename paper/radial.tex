@@ -1,0 +1,173 @@
+\section{A common radial comparison}\label{sec:weights}
+A single vanishing moment improves the radial comparison by a
+factor $s^2$. This compensates for the two-degree difference
+between the lowest exterior mode and the next one. Put $z=pr^2/(2t)$, and for the powers used below write
+\[
+ V_{\ell,c}=s^c r^c K_\ell(r^{-c}),\qquad
+ W=\frac{V_{1,2}}{4z}=\frac t2K_1(r^{-2}).
+\]
+\begin{lemma}\label{lem:variance}
+For $\ell=0,1$ and $0\le c\le2$ one has
+\begin{align*}
+ \langle h,K_{\ell} h\rangle&\le s^{-c}\int V_{\ell,c}h^2\,d\nu_k,\\
+ \langle h,K_{\ell} h\rangle&\le s^{2-c}\int V_{\ell,c}h^2\,d\nu_k
+ \quad\text{if }\int V_{\ell,c}r^{-c}h\,d\nu_k=0.
+\end{align*}
+In particular, centering at $\ell=1,c=0$ gives
+\begin{equation}\label{eq:rawg}
+ Q_{1,0}(h)\ge t\inf_b\int G(h-b)^2\,d\nu_k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first bound is the preceding Schur estimate. Normalize the
+positive joint measure $(rr')^{-c}\,d\nu_k(r)K_{\ell}(r,dr')$ to a
+probability measure, writing $K_{\ell}(r,dr')$ for the kernel including
+the measure in the second variable.
+The series of
+Section~\ref{sec:blocks} shows that conditional on a common
+integer $n\ge0$, the two variables $v=r^2/(2t)$ and $v'$ are
+independent gammas with shape $n+a$ and scale one, where
+\[
+ a=(k+\ell-c)/2,\qquad b=k/2+\ell,\qquad
+ \pi_n=\Pr(n)\ \propto\ \frac{(a)_n^2p^n}{(b)_n n!}.
+\]
+Here $(a)_n=a(a+1)\cdots(a+n-1)$ with $(a)_0=1$.
+Indeed the factor $(rr')^{\ell+2n-c}$ shifts the two shapes by
+$(\ell+2n-c)/2$. For $H=r^c h$ let $u_n=\E_n H$. Here $\E_n$ conditions on the mixing index. Since
+$\operatorname{Cov}_n(v,H)=(n+a)(u_{n+1}-u_n)$ and
+$\operatorname{Var}_n v=n+a$, Cauchy--Schwarz gives $\operatorname{Var}_n H\ge(n+a)(u_{n+1}-u_n)^2$. We claim
+\[
+ (1-p)\operatorname{Var}_\pi u
+ \le\sum_n\pi_n\lambda_n(u_{n+1}-u_n)^2,\qquad
+ \lambda_n=p(n+a)^2/(n+b)\le p(n+a).
+\]
+On $0,\ldots,N$ truncate the weights and normalize, with birth
+rates $\lambda_n$ except $\lambda_N=0$ and death rates $n$.
+Detailed balance is $\pi_n\lambda_n=(n+1)\pi_{n+1}$ for $n<N$.
+For a nonconstant eigenvector $f$ of minus the generator with eigenvalue
+$\mu$, subtract successive equations. Writing $d_n=f_{n+1}-f_n$
+gives, for $0\le n<N$,
+\[
+ \mu d_n=\lambda_{n+1}(d_n-d_{n+1})+n(d_n-d_{n-1})
+                  +(1+\lambda_n-\lambda_{n+1})d_n ,
+\]
+with terms of zero rate omitted. The last coefficient is the potential.
+It is at least $1-p$, by writing
+$(n+a)^2/(n+b)=n+2a-b+(a-b)^2/(n+b)$.
+Evaluate at a largest absolute difference to bound the eigenvalue
+from below. The finite spectral theorem and passage to the limit
+give the claim. For a general square-integrable sequence the
+truncated variances converge and the unnormalized difference sums
+increase to the full sum. In particular
+\[
+ (1-p)\operatorname{Var}_\pi u
+ \le p\,\E_\pi\operatorname{Var}_n H
+ =p(\operatorname{Var}H-\operatorname{Var}_\pi u).
+\]
+Given $n$, the two copies are independent with common mean $u_n$.
+Consequently $\operatorname{Cov}(H,H')=\operatorname{Var}_\pi u
+\le p\operatorname{Var}H$. The marginal before normalization is
+$r^{-c}K_{\ell}(r^{-c})\,d\nu_k$. The condition in the second estimate
+is precisely zero marginal mean. Undoing the tilt gives both
+claims for finite marginal second moments.
+\end{proof}
+
+\subsection{One weight for all higher harmonics}
+With $Y_j$ a unit-scale gamma variable of shape $j$,
+\begin{equation}\label{eq:gamma}
+ V_{\ell,c}=\E(1-Y_{(\ell+c)/2}/z)_+^{(k-2+\ell-c)/2}
+\end{equation}
+for $\ell+c>0$ and $c<k+\ell$ in the cases below.
+Indeed for a spherical harmonic of degree $\ell$ with homogeneous
+extension $H_\ell$, evaluate $|X|^{-c-\ell}H_\ell(X)$ in expectation at
+$X=\sqrt{2z}\,\omega+Z$ with $Z$ standard normal. Use the
+Laplace integral for the inverse power and complete the Gaussian
+square. Harmonicity gives the value at the shifted mean for
+the polynomial factor. With $u=2v/(1+2v)$ in the Laplace variable,
+the multiplier on $H_\ell(\omega)$ becomes
+\[
+ \frac{(2z)^{\ell/2}}{2^{(\ell+c)/2}\Gamma((\ell+c)/2)}
+ \int_0^1 u^{(\ell+c)/2-1}(1-u)^{(k+\ell-c)/2-1}e^{-zu}\,du .
+\]
+Multiply by $(2z)^{c/2}$ to obtain the formula above.
+In particular $G=V_{1,0}$. Integration by parts in the gamma integral
+for $G$ and comparison of two consecutive powers give
+\begin{equation}\label{eq:basic}
+ G-V_{2,1}=2(k-1)W,\qquad
+ G-V_{1,2}\ge2(k-4)W,\qquad K_3 1\le V_{2,1}.
+\end{equation}
+Indeed $V_{1,2}-V_{2,1}$ equals $V_{1,2}/z$ times the mean of
+$Y_{3/2}$ tilted by the decreasing factor
+$(1-Y_{3/2}/z)_+^{(k-3)/2}$, hence is at most $6W$.
+It follows that
+\[
+ 4z+2(k-4)\le G/W\le4z+2(k-1),\qquad
+ G\asymp\min(1,r/\sqrt t),\qquad W+tG\asymp w .
+\]
+Here $s\ge s_0>0$. Indeed $G\asymp_k\min(1,\sqrt z)$ by
+integrating at small $z$ and using monotonicity at large $z$.
+Also $(1+z)^{-1}\asymp t/(r^2+t)$. Finally $\int W\,d\nu_k\lesssim t$
+since $W\le 1/(4z)$.
+
+For even angular degrees at least two, $d\ge1$, so use Schur with
+$r^{-1}$ on $sK_2$. For odd angular degrees at least three, use
+$K_3 1$. In both cases
+\begin{equation}\label{eq:higher}
+ Q_{\ell,d}(h)\ge 2(k-1)\int Wh^2\,d\nu_k .
+\end{equation}
+We will often use most of $Q_{\ell,d}$ for \eqref{eq:higher}
+and save a fixed positive fraction of the form. That fraction controls
+$\int w h^2$. Indeed for $d>0$ we have a second bound
+$(1-s)\int Gh^2$. For $d=0$ use domination by $K_1$ and
+\eqref{eq:rawg} on $|h|$. To absorb the constant in this variance
+bound, integrate on $1\le r\le2$, where $W\gtrsim t$ and $G\gtrsim1$.
+For $v=h$ or $|h|$ this gives
+\[
+ t b^2\lesssim \int Wv^2+t\int G(v-b)^2,
+\]
+and hence control of $t\int Gv^2$ by the same right side.
+
+\subsection{The two lowest degrees}
+For fixed $r,y$ let $Z=k\E_\omega F\omega^{\mathsf T}$, so that
+$Z\omega$ is the orthogonal projection onto angular degree one.
+This follows from $\E_\omega\omega\omega^{\mathsf T}=I_k/k$.
+Given $c_0\in(0,2]$, $c_1\in[0,2]$, choose the plane by
+Lemma~\ref{lem:framechoice} with weight $V_{0,c_0}r^{-c_0}$ and
+take $A$ to be the average of $Z$ over $r,y$ weighted by
+$V_{1,c_1}r^{-c_1}$ and normalized. These weights extend continuously
+to zero by \eqref{eq:gamma}. Parseval and Jensen give
+$\|A\|_{\rm F}^2\le k$. For $F-A\omega$ the degree-zero modes
+with $d=1$ and the degree-one modes with $d=0$ now satisfy the
+respective moment conditions of Lemma~\ref{lem:variance}.
+Every other exterior degree in each group is larger by at least two.
+Thus the lower multipliers for these groups are respectively
+\begin{equation}\label{eq:twolow}
+ G-s^{3-c_0}V_{0,c_0},\qquad G-s^{2-c_1}V_{1,c_1}.
+\end{equation}
+In particular $c_1=2$ gives at least $2(k-4)W$ for the residual
+linear component. As in \eqref{eq:higher}, any fixed fraction
+of that form controls its full $w$ norm by \eqref{eq:rawg}.
+
+\subsection{Uniform control near independence}\label{sec:small}
+For $0<s\le1/2$ there is a direct choice valid for every $k\ge5$.
+Here we keep constants independent of $s$. Take $c_0=1,c_1=0$.
+In \eqref{eq:gamma} the two integrals for $G,V_{0,1}$ have the
+same shape $1/2$ and their exponents differ by one. The ratio
+$G/V_{0,1}$ is the mean of $1-u$ under a
+$\mathrm{Beta}(1/2,(k-1)/2)$ density tilted by $e^{-zu}$.
+Since $1-u$ and $e^{-zu}$ decrease together, tilting can only
+increase the original mean $(k-1)/k$.
+Thus the two multipliers in \eqref{eq:twolow} are at least
+$(1-pk/(k-1))G$ and $tG$, respectively.
+
+For the higher degrees with $d>0$ use $(1-s)G$. For $d=0$ use
+\eqref{eq:higher} together with \eqref{eq:rawg} on $|h|$ as above.
+Now $G\asymp_k\min(1,sr)$, $\int G\lesssim_k s$, and
+$W\gtrsim_k s$ on $[1,2]$. Thus
+\[
+ b^2\int G\lesssim_k s b^2
+ \lesssim_k\int W h^2+\int G(|h|-b)^2 .
+\]
+This proves \eqref{eq:target} uniformly for $0<s\le1/2$, since
+$w\le2G$. For the rest of the proof of the proposition we may take
+$s_0=1/2$.

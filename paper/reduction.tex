@@ -1,0 +1,153 @@
+\clearpage
+\section{Choosing a plane and separating the variables}\label{sec:blocks}
+We first work with finitely many inputs. Select a $k$-dimensional
+linear subspace $E$ of $\R^m$ and fix orthonormal coordinates on it.
+Write $X=(r\omega,y)$, where $r=|\Pi_E X|$, $\omega$ is the direction
+in $E$, and $y$ is the component in $E^\perp$. The three variables
+are independent. The law of $r$ is the chi distribution $\nu_k$,
+$\omega$ is uniform on $S^{k-1}$ and $y$ is standard Gaussian in
+$E^\perp$. We call $y$ the exterior variable.
+
+Unmarked integrals use standard Gaussian measure $\gamma_m$ or its
+indicated marginals. We write $\|\cdot\|_{\rm F}$ for the Frobenius
+norm. Comparison constants may depend on $k$ and a fixed lower bound
+$s_0>0$ for $s$, unless uniformity down to zero is specified.
+Put $p=s^2$ and $t=1-p$.
+Rotational symmetry gives
+$T_s\omega=G(r)\omega$, so $f_k(s)=\int G\,d\nu_k$. Consider
+\[
+ Q(F)=\int G|F|^2-\langle F,T_s F\rangle,\qquad
+ w(r)=G(r)\left(t+\frac{t}{r^2+t}\right).
+\]
+For an odd field with $|F|=1$ almost everywhere, $Q(F)$ equals the deficit $D$. This follows
+from $\int G=f_k(s)$ and $T_{-s}F=-T_s F$.
+Self-adjointness gives $Q(F-A\omega)=Q(F)$ for every constant
+matrix $A$. We must therefore allow one common matrix in the comparison.
+The factor $w$ measures how strongly the comparison penalizes an
+error at radius $r$. It vanishes at the origin.
+
+\begin{proposition}\label{prop:target}
+For any odd unit field $F$, one can choose a plane and a matrix
+$\|A\|_{\rm F}^2\le k$ so that
+\begin{equation}\label{eq:target}
+          Q(F)\ \gtrsim\ \int w\,|F-A\omega|^2 .
+\end{equation}
+More precisely, for each $k,s$ there is a bounded continuous radial
+weight such that every plane satisfying the moment condition in
+Lemma~\ref{lem:framechoice} for that weight admits such an $A$.
+The constant in \eqref{eq:target} depends only on $k$ throughout $0<s<1$.
+\end{proposition}
+
+Sections~\ref{sec:weights}--\ref{sec:five} prove the proposition.
+We first justify the plane choice and explain how the proposition
+will apply to ball-valued maps.
+
+\begin{lemma}[Weighted choice of plane]\label{lem:framechoice}
+For any bounded continuous radial weight $\varphi$ and bounded
+measurable $F:\R^m\to\R^k$, $m\ge k$, some $k$-plane $E$
+satisfies
+\[
+       \E[\varphi(|\Pi_E X|)F(X)(\Pi_{E^\perp}X)^{\mathsf T}]=0 .
+\]
+\end{lemma}
+\begin{proof}
+The rows define a continuous section of $k$ copies of the
+orthogonal complement bundle over the real Grassmannian,
+by dominated convergence. The bundle rank and base dimension
+both equal $k(m-k)$. For comparison take the projections onto
+$E^\perp$ of the first $k$ standard basis vectors. This section
+has a unique zero at their span. It is transverse there, since
+in coordinates given by graphs of matrices $A$ the derivative
+is the list of columns of $-A$ after identifying the fiber
+with the original complement. The parity of the zero count
+of a transverse section is invariant under homotopy. Indeed
+a smooth homotopy transverse to zero relative to its ends has
+a compact one-manifold of zeros whose boundary counts the
+end zeros~\cite{Bu}. One can perturb away from the ends using
+local frames times bump functions and Sard's theorem. A
+nonvanishing continuous section would give a nonvanishing
+smooth approximation on this compact base, contradicting parity.
+The assertion is immediate when $m=k$.
+\end{proof}
+
+\paragraph{Reduction from the ball.}
+Let $U(x)=(F(x)-F(-x))/2$ be the odd part of a ball map $F$. The operator $T_s$ acts by
+$s^j$ on Hermite degree $j$, as follows by applying it to the Gaussian
+exponential generating function. Thus
+$D\ge D_{\rm odd}:=f_k(s)-S_s(U)$, because
+$D-D_{\rm odd}=S_s(F-U)\ge0$.
+Apply Lemma~\ref{lem:framechoice} to $U$ with the prescribed weight.
+We want to keep this plane while making the map unit-valued. Adjoin an independent
+standard Gaussian $Y$ and choose an even sign $\epsilon(Y)$ of mean
+zero by splitting $|Y|$ at its median. Choose a measurable
+odd unit vector $v$ perpendicular to $U$ by normalizing the first
+nonzero projection of a coordinate vector onto $U^\perp$ and multiplying
+by $\operatorname{sign}(X_1)$. Then
+\[
+             F_*=U+\epsilon(Y)\sqrt{1-|U|^2}\,v
+\]
+is odd and unit-valued. It satisfies the same moments on the original
+plane, including the new exterior coordinate by evenness of $\epsilon$.
+The added term has conditional mean zero in $Y$, so both cross
+terms with $U$ vanish. Its own $S_s$ is nonnegative.
+Consequently $D_{\rm odd}\ge Q(F_*)$. On averaging in $Y$ the squared residual
+becomes $|U-A\omega|^2+1-|U|^2$. The integral of $(F-U)\cdot A\omega$ against $w$ is zero by parity.
+Expanding the squares in Proposition~\ref{prop:target} now yields
+\begin{equation}\label{eq:ball}
+ D\ge D_{\rm odd}\gtrsim\int w\big(1-|F|^2+|F-A\omega|^2\big).
+\end{equation}
+
+\subsection{Radial kernels}
+In what follows, oddness refers to the simultaneous reversal
+$(\omega,y)\mapsto(-\omega,-y)$. A field with this symmetry can
+still have a nonzero average in $\omega$ at fixed $r,y$.
+Expand each component of an odd unit field in orthonormal spherical
+harmonics in $\omega$ and Hermite polynomials in $y$. In angular
+degree $\ell$ and exterior degree $d$ we have $\ell+d$ odd.
+Each radial coefficient $h$ contributes
+\[
+ Q_{\ell,d}(h)=\int Gh^2\,d\nu_k-s^d\langle h,K_\ell h\rangle .
+\]
+Here $K_\ell$ is the radial operator induced by $T_s$ on the chosen
+plane in degree $\ell$. It is positive semidefinite by the Hermite
+expansion, and $K_1 1=G$. To see its pointwise ordering, put
+$\xi=srr'/t$. The kernel with respect to $\nu_k$ is
+\[
+ t^{-k/2}\exp\left(-\frac{p(r^2+(r')^2)}{2t}\right)
+ \Gamma(k/2)\sum_{j\ge0}\frac{(\xi/2)^{2j+\ell}}{j!\,\Gamma(k/2+\ell+j)} .
+\]
+Indeed the Gaussian density ratio supplies the exponential times
+$e^{\xi\omega\cdot\omega'}$. For a homogeneous harmonic $H_\ell$ and a standard Gaussian $Z$ in $\R^k$,
+$\E e^{a\omega\cdot Z}H_\ell(Z)=e^{a^2/2}a^\ell H_\ell(\omega)$
+by translation and harmonicity. Comparing powers and dividing by
+the Gaussian radial moments gives the series. The ratio of successive
+angular kernels is $I_{\alpha+1}(\xi)/I_\alpha(\xi)$,
+$\alpha=\ell+k/2-1$, in modified Bessel notation. This is the mean
+of $u$ under density proportional to $e^{\xi u}(1-u^2)^{\alpha-1/2}$
+on $(-1,1)$, by expanding the normalizer and its derivative.
+Thus $0<K_{\ell+1}<K_\ell$ at positive radii. For any positive
+comparison function $a$, symmetry and $2uv\le u^2+v^2$ give
+\[
+ \langle h,K_\ell h\rangle\le\int h^2\,\frac{K_\ell a}{a}\,d\nu_k .
+\]
+Taking $a=1$ controls every angular degree except zero. The
+degree-zero term is precisely the average in $\omega$.
+
+\paragraph{Why the remaining scalar test can fail.}
+For $k=5,6$ and $m>k$, even $Q_{0,3}$ can be negative near $s=1$.
+This mode is constant on each sphere and cubic in an exterior
+Hermite variable. A condition on exterior degree one cannot remove it.
+For smooth $h$ compactly supported away from zero, Hermite expansion
+or Gaussian integration by parts gives
+\[
+ \lim_{s\uparrow1}\frac{Q_{0,3}(h)}{1-s}
+   =\int\left((h')^2+3h^2-\frac{k-1}{r^2}h^2\right)d\nu_k .
+\]
+Indeed the derivative term for $G$ is the cross energy of $\omega$
+and $h^2\omega$, with angular contribution $(k-1)h^2/r^2$.
+Take $h=r^{-(k-2)/2}$ on $[2\epsilon,1]$, smoothly cut off on
+$[\epsilon,2\epsilon]$ and $[1,2]$ by rescaling fixed cutoffs.
+Up to a positive density constant the integral is
+$((k-2)^2/4-(k-1))\log(1/\epsilon)+O(1)$, which becomes negative.
+This scalar mode alone cannot describe a unit field. In the proof
+below, other modes of the same field compensate for it.

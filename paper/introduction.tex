@@ -1,0 +1,125 @@
+\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{jade}GAUSSIAN NOISE STABILITY\hfill
+\color{shade}\mdseries Preprint 1.0.0\quad / \quad 23 December 2026\par}
+\vspace{4pt}
+{\color{rulegrey}\hrule height .5pt}
+\vspace{13pt}
+{\raggedright\fontsize{20}{24}\selectfont\bfseries\color{ink}
+The negative vector-valued Borell inequality\\
+in dimensions five and higher\par}
+\vspace{7pt}
+{\noindent\large\color{ink}Tyler Mills\par}
+\vspace{12pt}
+\noindent\textbf{\color{jade}Abstract.}
+How far apart can the same function send two negatively correlated
+Gaussian inputs inside a Euclidean unit ball? For output dimension
+$k\ge5$, input dimension $m\ge k$, and every correlation in $(-1,0)$,
+we prove that the maps maximizing expected squared distance are exactly
+orthogonal projections followed by normalization, up to isometries and
+null sets. We bound the squared distance to these maps with sharp
+exponent $k/(k+1)$ and constants independent of the input dimension.
+Two error terms are necessary near correlation $-1$. The main obstacle
+in dimensions five and six is that the spherical average alone can
+violate the desired quadratic bound. We control it using the other
+spherical harmonics of the same unit vector field. The proofs in
+dimensions five and six use computer-assisted estimates.
+
+\section{The extremal problem}\label{sec:intro}
+Let $X,Z$ be independent standard Gaussian vectors in $\R^m$ and set
+$Y_\rho=\rho X+\sqrt{1-\rho^2}Z$. For a measurable map $F$ into the
+closed Euclidean unit ball $\overline B^k$, define the noise operator
+and noise stability by
+\[
+ T_\rho F(x)=\E_Z F(\rho x+\sqrt{1-\rho^2}Z),\qquad
+ S_\rho(F)=\langle F,T_\rho F\rangle=\E[F(X)\cdot F(Y_\rho)] .
+\]
+A \emph{frame} is a $k\times m$ matrix $J$ with $JJ^{\mathsf T}=I_k$.
+It selects $k$ orthonormal coordinates. Define their direction and its noise stability by
+\[
+ P_J(x)=\frac{Jx}{|Jx|},\qquad f_k(s)=S_s(P_J).
+\]
+The value at $Jx=0$ is immaterial. Rotational invariance makes $f_k$
+independent of $J$, and oddness gives $S_{-s}(P_J)=-f_k(s)$.
+
+\begin{theorem}\label{thm:main}
+Let $m\ge k\ge5$ and $0<s<1$. Every measurable $F:\R^m\to\overline B^k$
+satisfies
+\[
+                   S_{-s}(F)\ \ge\ -f_k(s),
+\]
+with equality exactly when $F=P_J$ almost everywhere for some frame $J$.
+Write $D=f_k(s)+S_{-s}(F)$, $\delta=D/s$ and $t=1-s^2$. Then
+\begin{equation}\label{eq:two}
+ \mathcal D(F):=\inf_J\E|F(X)-P_J(X)|^2
+ \le C_k\left(\frac{\delta}{t}+(\sqrt t\,\delta)^{k/(k+1)}\right).
+\end{equation}
+The constant depends only on $k$. The fixed-correlation exponent
+$k/(k+1)$ is optimal and neither term can be dropped uniformly.
+The conclusions extend to countably many Gaussian coordinates,
+with square-summable orthonormal rows.
+\end{theorem}
+
+\clearpage
+\subsection{What the estimate measures}
+Consider $m=8$ and $k=5$. A map can use all eight coordinates in
+any measurable way. One optimizer simply keeps the first five and
+divides by their length. The theorem says that every optimizer has
+this form after rotating the coordinates. For any ball map we have
+\[
+ 2+2f_k(s)-\E|F(X)-F(Y_{-s})|^2
+       =2(1-\E|F(X)|^2)+2D .
+\]
+Both terms on the right are nonnegative. Losing at most $\varepsilon$
+in expected squared separation thus forces $D\le\varepsilon/2$.
+For fixed $s$, \eqref{eq:two} places the map within squared $L^2$
+distance $O_{k,s}(\varepsilon^{k/(k+1)})$ of a single map $P_J$. For our five outputs at $\rho=-0.8$, the projection
+formula~\cite[Proposition 7.17]{H} gives $f_5(0.8)\approx0.764635$.
+The largest expected squared separation is therefore about $3.52927$,
+compared with the pointwise upper bound of $4$.
+
+The two terms in \eqref{eq:two} have different origins. A smooth
+distortion of the whole sphere produces the first. Reversing the map
+only where $|JX|$ is small produces the second. Section~\ref{sec:stability}
+uses these examples to check sharpness and derives inequalities at
+both endpoints.
+
+\subsection{Scope and prior results}
+Borell proved that half-spaces maximize noise stability at prescribed
+Gaussian measure and positive correlation~\cite{B}. Mossel and Neeman
+established uniqueness and quantitative stability~\cite{MN}. For scalar
+output $P_J$ is the sign of a linear functional. Hwang, Neeman, Parekh,
+Thompson and Wright proposed the vector-valued extension in connection
+with Quantum Max-Cut~\cite[Conjecture 3.4]{H}. Their proof for
+$m=k$ uses spherical harmonics on radial shells~\cite[Theorem 5.1]{H}.
+
+For $m\ge k$, Heilman treated $k=3$ for $0<s<0.104$~\cite[Theorem 1.5]{S0}
+and subsequently proved the inequality for $0<s\le0.5843$ when $k=3$
+and $0<s\le3/5$ when $k>3$~\cite[Theorem 2.1]{S}.
+Theorem~\ref{thm:main} includes the range $m>k\ge5$, $3/5<s<1$
+without symmetry, balance or regularity assumptions.
+The unrestricted cases $k=2,3,4$ remain outside our result.
+Uniqueness requires the open interval. At $s=0$ all mean-zero maps
+minimize, and at $s=1$ the minimizers are exactly the odd sphere-valued
+maps, by $F(x)\cdot F(-x)\ge-1$.
+
+\subsection{Reading the proof}
+Sections~\ref{sec:blocks}--\ref{sec:weights} reduce the problem to a
+weighted estimate on one plane and prove it uniformly near independence.
+The remaining steps depend on the output dimension.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Method & Details\\
+\midrule
+$k\ge7$ & Gamma comparison & \S\ref{sec:large}\\
+$k=6$ & Angular parity and singular values & \S\ref{sec:large}, App.~\ref{app:six}\\
+$k=5$, $s\le0.98050$ & Scalar moment comparison & App.~\ref{sec:radialnew}\\
+\phantom{$k=5$, }$0.98050\le s\le0.99310$ & Coupled moment estimates & App.~\ref{sec:interior5}\\
+\phantom{$k=5$, }$0.993\le s<1$ & Two-radius inequality & \S\ref{sec:five}, Apps.~\ref{app:rad}--\ref{app:angular}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Section~\ref{sec:five} explains how the three ranges for $k=5$ fit together. The last two overlap. The cutoffs are choices for the finite
+verification. They have no asserted significance for the optimizers.

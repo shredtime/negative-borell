@@ -1,0 +1,37 @@
+# Local environments and interpreter output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# TeX intermediates and local builds
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex*
+*.xdv
+*.bbl
+*.blg
+*.dvi
+paper/*.pdf
+build/
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# Local configuration and packaged copies
+.env
+.env.*
+*.zip

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+*.svg text eol=lf
+*.tex text eol=lf
+*.py text eol=lf

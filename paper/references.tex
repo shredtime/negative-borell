@@ -1,0 +1,67 @@
+\clearpage
+\section*{Verification and authorship}
+\markboth{Verification and references}{}
+\phantomsection
+\addcontentsline{toc}{section}{Verification and authorship}
+The accompanying source distribution includes the finite checks for
+the appendices. From its top level, run \texttt{python verification/certify.py}
+with assertions enabled. The verification guide specifies the reference
+environment, rounding assumptions and expected output.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Part & Program & Main check\\
+\midrule
+A & \texttt{sixglobal.py} & Rational bounds for dimension six\\
+B & \texttt{lower.py} & Endpoint recurrences and tail conditions\\
+C & \texttt{interior5.py} & Four comparisons on each of 14 intervals\\
+D & \texttt{young43.py} & Polynomial substitutions and signs\\
+D & \texttt{fiveslopes.py} & Gamma series and tail bounds\\
+D & \texttt{centerstar.py} & 9,997 control boxes\\
+E & \texttt{price.py} & Concavity for 24 parameter choices\\
+E & \texttt{angularfive.py} & Support bounds and matrix interpolation\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The computations establish the specified finite inequalities under
+the arithmetic assumptions in the appendices. The reductions to those
+inequalities and the passages to continuous parameter ranges are
+mathematical arguments in the text. No proof-assistant verification
+is claimed.
+
+\paragraph{Research assistance.}
+Tyler Mills is the author of this preprint. AI systems assisted
+extensively with developing proof strategies, deriving estimates,
+writing and checking the verification programs, and preparing the
+manuscript. The accompanying contribution statement describes this
+use. The preprint has not undergone independent peer review.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{MN}
+\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem[B]{B} C. Borell.
+\href{https://doi.org/10.1007/BF00532234}{Geometric bounds on the
+Ornstein--Uhlenbeck velocity process}.
+\emph{Z. Wahrscheinlichkeitstheorie verw. Gebiete} \textbf{70} (1985), 1--13.
+\bibitem[H]{H} Y. Hwang, J. Neeman, O. Parekh, K. Thompson and J. Wright.
+\href{https://arxiv.org/abs/2111.01254v3}{Unique Games hardness of Quantum
+Max-Cut, and a conjectured vector-valued Borell's inequality}.
+arXiv:2111.01254v3.
+\bibitem[MN]{MN} E. Mossel and J. Neeman.
+\href{https://arxiv.org/abs/1210.4126}{Robust optimality of Gaussian noise
+stability}. arXiv:1210.4126.
+\bibitem[Bu]{Bu} J. W. Robbin and D. A. Salamon.
+\href{https://people.math.ethz.ch/~salamon/PREPRINTS/difftop.pdf}{Introduction
+to Differential Topology}. ETH Z\"urich lecture notes, 2025.
+\bibitem[S0]{S0} S. Heilman.
+\href{https://arxiv.org/abs/2306.03912v2}{Sphere valued noise stability
+and Quantum MAX-CUT hardness}. arXiv:2306.03912v2.
+\bibitem[S]{S} S. Heilman.
+\href{https://arxiv.org/abs/2608.00333v1}{Sharp hardness for MAX-3-CUT
+and Quantum MAX-CUT}. arXiv:2608.00333v1.
+\end{thebibliography}

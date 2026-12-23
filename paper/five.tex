@@ -1,0 +1,215 @@
+\section{The fifth dimension}\label{sec:five}
+For most correlations we can keep a discrete radial variable and
+compare neighboring gamma moments. Near $s=1$ the argument has to
+distinguish small and large angular means on each sphere. We describe
+that change here and give the finite estimates in the appendices.
+
+\subsection{The two interior ranges}
+For $1/2\le s\le0.98050$ choose the plane to set one gamma moment to
+zero in exterior degree one. Appendix~\ref{sec:radialnew} proves
+strict positivity for the angular mean with that constraint,
+and without any constraint in exterior degree three. Higher odd
+degrees follow by positivity of $K_0$. Take $c_1=2$ for the first
+angular degree as in Section~\ref{sec:weights}.
+
+To see why strict positivity suffices, on any compact interval in
+$0<s<1$ the kernels $G^{-1/2}K_\ell G^{-1/2}$ are Hilbert--Schmidt
+and norm continuous. Indeed the angular exponential is at most
+$e^{srr'/t}$, so the squared kernel times the two radial densities
+is bounded by
+\[
+ C(rr')^{k-1}(1+1/r)(1+1/r')e^{-c(r^2+(r')^2)}
+\]
+for some $c>0$, using $2rr'\le r^2+(r')^2$.
+Setting one moment equal to zero imposes an orthogonality condition against a nonzero
+vector continuous in $L^2(\nu_k)$ after conjugation, by the same
+Gaussian domination applied to its polynomial times exponential weight.
+Compressing to that orthogonal complement therefore gives a
+continuous family of compact operators. Strict positivity of the
+difference from the identity gives a uniform spectral gap on each
+closed range with a fixed moment. Together with the higher modes,
+this proves \eqref{eq:target} up to $0.98050$.
+
+For $0.98050\le s\le0.99310$ the moment inequalities in
+Appendix~\ref{sec:interior5} allow a loss in the angular mean at
+small indices. At large indices they give a gain from the distance
+of $A$ to the orthogonal group. The same matrix at every index lets
+us combine these bounds to obtain \eqref{eq:target}.
+
+\subsection{A comparison adapted to the angular mean}
+One reason for the nonlinear step is visible already on $S^4$.
+Write $o,e$ for odd and even angular parts and take
+$F=(\omega'/(2|\omega'|),\sqrt3/2)$ with the first four
+coordinates denoted by $\omega'$. For $P=\omega$ we have
+$\E|\omega'|=9\pi/32$, so a fixed quadratic comparison gives
+\[
+ \tfrac94\|o-P\|_2^2+\tfrac{33}4\|e-\E e\|_2^2-\tfrac74|\E e|^2
+ =\tfrac94(5/4-9\pi/32)-\tfrac{21}{16}<0.
+\]
+Allowing the comparison to depend on $|\E e|$ will avoid this loss.
+
+For the rest of this section let $0.993\le s<1$. We will control
+each sphere using three numbers. For fixed radius $r$ and exterior
+variable $y$ define
+\[
+ b=|\E_\omega F|,\quad B=b^2,\qquad Z=5\E_\omega F\omega^{\mathsf T}.
+\]
+For a single matrix $A$ shared by all spheres, put
+\[
+ T=\|Z-A\|_{\rm F}^2/5,\qquad R=1-B-\|Z\|_{\rm F}^2/5 .
+\]
+Here $B$ measures the mean, $T$ the error in degree one, and $R$ all
+higher harmonics. In particular $\E_\omega|F-A\omega|^2=B+T+R$.
+This grouping separates the linear component from higher odd degrees,
+which were grouped together in Section~\ref{sec:large}.
+
+\paragraph{Two radii.}
+The noise operator couples fields at different radii. A fixed Schur
+weight would treat large and small means alike. Instead we use a
+two-variable inequality whose coefficients can depend on the
+squared mean at each end. At equal radii it reduces to
+$2xx'\le x^2+(x')^2$.
+
+\begin{lemma}[Two-radius comparison]\label{lem:youngstar}
+For $u\ge0$ and $\tau>0$ define
+\[
+ g(u)=\frac{2.015}{1+0.43u+0.75u^2},\qquad
+ a(u)=(ug(u))'=\frac{2.015(1-0.75u^2)}{(1+0.43u+0.75u^2)^2}.
+\]
+With $v=1-1/\tau$, put
+\[
+ P_u(\tau)=1-g(u)v+\tfrac12(a(u)^2-g(u))v^2+0.2v^3+0.7\tau v^4.
+\]
+For $x,x'\ge0$ we have
+\[
+ 2xx'\le x^2 P_{x^2}(\tau)+(x')^2P_{(x')^2}(1/\tau),
+ \qquad P_{x^2}(\tau)\ge0 .
+\]
+\end{lemma}
+The derivative in $a$ comes from the equality case. Set
+$\tau=1+\epsilon$ and $x'=x(1+q\epsilon)$ with $x>0$. After division
+by $x^2$, the difference between the right and left sides starts with
+$(q+a(x^2))^2\epsilon^2$. Appendix~\ref{app:rad} verifies the
+inequality, including a neighborhood of this equality set.
+
+\subsection{Separating the radial and angular estimates}
+Fix the plane by Lemma~\ref{lem:framechoice} with weight
+$V_{0,1.2}r^{-1.2}$. Take $A$ to be the average of $Z$ with weight
+$V_{1,1.5}r^{-1.5}$ as in Section~\ref{sec:weights}. This fixes $A$
+before any subsequent choices. We have $\|A\|_{\rm F}^2\le5$.
+For $0.365\le\beta\le0.8$, $0<\lambda\le3.5$ set
+$u=\lambda(1-\beta)B$. Define
+\begin{align*}
+ L_T&=G-s^{1/2}V_{1,1.5},\\
+ L_B&=G-\beta s^{1.8}V_{0,1.2}-(1-\beta)
+ \left[s^{-0.2}(V_{0,1.2}-V_{2,1.2})
+        +s\int K_2(r,dr')P_u(r'/r)\right].
+\end{align*}
+We claim that, writing $Q_{\ge2}$ for the sum of the forms in
+angular degrees at least two,
+\begin{equation}\label{eq:rowbound}
+ Q(F)\ge\int(L_T T+L_B B)+Q_{\ge2},
+ \qquad Q_{\ge2}\ge8\int WR .
+\end{equation}
+Indeed \eqref{eq:twolow} gives $L_T$ on the residual in degree one,
+and \eqref{eq:higher} gives the second inequality. For the mean,
+apply \eqref{eq:twolow} to a fraction $\beta$ of its quadratic form.
+On the remaining fraction bound each exterior multiplier by $s$,
+using positivity of $K_0$ as a quadratic form. Summing over the
+exterior basis leaves a pairing of means at the same $y$ with
+radial kernel $sK_0$.
+
+Split this kernel into $s(K_0-K_2)$ and $sK_2$. The former is
+pointwise nonnegative, so Schur comparison with $r^{-1.2}$ gives the
+first term in brackets. For the latter, bound the dot product of
+the means by $bb'$. Apply Lemma~\ref{lem:youngstar} with
+\[
+ x=\sqrt{\lambda(1-\beta)}\,b,\qquad
+ x'=\sqrt{\lambda(1-\beta)}\,b',\qquad \tau=r'/r .
+\]
+Divide by $\lambda(1-\beta)$ and use symmetry in $r,r'$ to obtain
+the second term in brackets. This proves \eqref{eq:rowbound}.
+
+\paragraph{A common set of coefficients.}
+We need the radial estimates and the angular geometry to fit together.
+For this purpose let $(j,f,c,\mu,\nu)$ be any convex combination
+of the six rows of
+\begin{equation}\label{eq:rows}
+ \frac1{1000}
+ \begin{pmatrix}
+ 0&0&0&0&0\\
+ 270&-22&400&109&105\\
+ 370&-10&460&81&193\\
+ 490&-3&540&76&249\\
+ 690&17&640&50&333\\
+ 850&50&690&15&375
+ \end{pmatrix}.
+\end{equation}
+For a scalar parameter $\xi\in[0,5]$ set
+\begin{align*}
+ \alpha&=2.2499+1.5j+0.49\xi,\\
+ \Phi(u)&=2.16\beta-4.0002+f
+ +(1-\beta)[-c+(3+\mu)g(u)-(1-\nu)a(u)^2]\\
+ &\hspace{12mm}+\xi[0.989+0.8\beta-(1-\beta)g(u)] .
+\end{align*}
+The next two lemmas have complementary quantifiers. The radial
+estimate needs just one combination of the rows at a given radius.
+The angular estimate works for every combination, even if the choice
+varies from sphere to sphere.
+
+\begin{lemma}[Radial estimate]\label{lem:row}
+Let $\xi_0=4(1-s)z=2s^2r^2/(1+s)$ and $\xi=\min(5,\xi_0)$.
+For every $z>0$ a convex combination in \eqref{eq:rows} exists such
+that, simultaneously for all the indicated $\beta$ and all $u\ge0$,
+\begin{align*}
+ L_T&\ge W(\alpha+0.0001+0.008\xi_0),\\
+ L_B&\ge W(\Phi(u)+0.0002+0.001\xi_0).
+\end{align*}
+\end{lemma}
+
+\begin{lemma}[Angular estimate]\label{lem:averagefive}
+For every $\|A\|_{\rm F}^2\le5$ there are $0.365\le\beta\le0.8$
+and $0<\lambda\le3.5$ depending only on $A$ such that
+\[
+              \E[\alpha T+8R+\Phi(u)B]\ge0
+\]
+whenever $\xi$ takes values in $[0,5]$ and stochastically dominates
+$\min(5,0.989\chi_3^2)$. Here $u=\lambda(1-\beta)B$.
+The expectation is over any family of unit fields on $S^4$,
+parameters $\xi$ and convex combinations in \eqref{eq:rows}, with
+arbitrary dependence among them. When the least singular value of $A$
+is at least $0.995$, the bound holds pointwise even at $\xi=0$ with
+$\beta=0.365$, $\lambda=1.34$.
+\end{lemma}
+
+Appendix~\ref{app:rad} proves Lemma~\ref{lem:row} by separating
+the constant and first-order terms at fixed $z$.
+Appendix~\ref{app:angular} proves Lemma~\ref{lem:averagefive} by
+reducing the angular problem to translations of a spheroid along
+its shortest axis.
+
+\subsection{Combining the estimates}
+Take $\beta,\lambda$ from Lemma~\ref{lem:averagefive} for the matrix
+$A$ already chosen. For each sphere, take a row minimizing
+$\alpha T+8R+\Phi(u)B$, breaking ties by the first index. This choice
+is measurable and can only lower the value relative to the combination
+in Lemma~\ref{lem:row}, by affinity in the row. From \eqref{eq:rowbound},
+\begin{align*}
+ Q(F)\ \ge\ & (1-10^{-5})\int W[\alpha T+8R+\Phi(u)B]\\
+             &+c_*\int(W+tG)|F-A\omega|^2
+\end{align*}
+for an absolute $c_*>0$. To check the second line, observe that
+$\alpha>0$ and $\Phi\ge-8$ by $a^2\le2.015g$ and the displayed
+coefficients. Scaling down the first line can therefore cost at most
+$8\cdot10^{-5}WB$ on the mean. The two margins in
+Lemma~\ref{lem:row} leave a positive multiple of
+$W(1+\xi_0)(T+B)$. We have $W(1+\xi_0)\asymp W+tG$ by
+\eqref{eq:basic}. For $R$, use the reserved $10^{-5}$ fraction of
+$Q_{\ge2}$ as explained after \eqref{eq:higher}.
+
+Under the normalized weight $W/\E W$ the radius has the $\chi_3$
+law tilted by the increasing function $V_{1,2}$. Since
+$\xi_0\ge0.989r^2$, the required stochastic domination holds.
+Lemma~\ref{lem:averagefive} makes the first line nonnegative.
+This proves \eqref{eq:target} in the last range and completes
+Proposition~\ref{prop:target}.\qed

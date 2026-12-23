@@ -1,0 +1,201 @@
+\section{Stability and the two endpoints}\label{sec:stability}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:target} and \eqref{eq:ball} give the inequality
+$D\ge0$. We now prove a
+stronger weighted conclusion, which specifies the approximating frame.
+For $0<s<1$ in finite dimension let $J'$ be any frame maximizing
+$\langle F,T_sP_{J'}\rangle$. A maximizer exists by compactness and
+continuity in $L^2$. With $r'=|J'X|$ we claim
+\begin{equation}\label{eq:frame}
+ \int w(r')|F-P_{J'}|^2\lesssim D .
+\end{equation}
+Here and throughout this section the constants depend only on $k$.
+By \eqref{eq:gamma},
+\[
+ G(r)\asymp_k\min(1,sr/\sqrt t),\qquad
+ c_k st\min(1,r)\le w(r)\le C_k st(1+r+r^{-2}).
+\]
+For the upper bound split at $s=1/2$, using $w\le2G$ below
+and $G\le1$ above. In particular $\int w\lesssim_k st$.
+
+\paragraph{Replacing the matrix by a frame.}
+Integrating on $1\le r\le2$, \eqref{eq:ball} and
+$(1-|F|)^2\le1-|F|^2$ give
+$\E_\omega(|A\omega|-1)^2\le CD/(st)$. Since $\|A\|_{\rm F}\le\sqrt k$,
+spherical fourth moments bound $\|A^{\mathsf T}A-I\|_{\rm F}^2$
+by $CD/(st)$ as well. Replacing $A$ by a polar factor gives a
+projection direction $P$ with
+$\int w|F-P|^2\le CD$, since $\int w\le Cst$.
+Denote its frame matrix by $J$, the chosen maximizing frame by $J'$,
+its direction by $P'$ and the radius by $r'$.
+Set $a_*=\|J-J'\|_{\rm F}$. By the first Hermite component and
+the maximizing property,
+\[
+ c s a_*^2\le\tfrac12\langle P-P',T_s(P-P')\rangle
+ \le\langle F-P,T_s(P'-P)\rangle
+ \le C s\sqrt{D/(st)}\,a_* .
+\]
+For the first inequality the first Hermite component of $P$ is
+$(\E\chi_k/k)JX$. For the middle inequality use equal self-pairings.
+For the last use $1/w\le C(1+1/r)/(st)$, weighted Cauchy--Schwarz and
+$\|T_s(P-P')\|_4\le Cs a_*$. When $s\le1/2$ this follows because
+$T_sP$ is the function $v\mapsto\E (sv+\sqrt t Z)/|sv+\sqrt t Z|$
+of $v=JX$, with $Z$ standard in $\R^k$. Differentiating the Gaussian
+density bounds its Lipschitz constant by $C_k s/\sqrt t$.
+For $s\ge1/2$ use $L^4$ contraction and $\|P-P'\|_4\le C a_*$
+by the chord bound $2|(J-J')X|/r$ and conditioning
+on $JX$.
+The conditional fourth moment in the numerator is at most
+$C a_*^4(1+r^4)$ and $\E r^{-4}<\infty$.
+
+Now $\|w(r')\|_2\le Cst$, so
+$\int w(r')|P-P'|^2\le Cst a_*^2$ by Cauchy--Schwarz.
+When $r,r'$ are within a factor two the weights are comparable.
+Else $r'\le2|(J-J')X|$ and the indicator is bounded by
+$4|(J-J')X|^2/(r')^2$. Conditioning now on $J'X$
+bounds the integral of $w(r')$ on this exceptional set by
+$Cst a_*^2$. Hence $\int w(r')|F-P'|^2\le CD$ as claimed.
+
+\paragraph{Removing the weight.}
+For $r'\le\sqrt t$ we have $w(r')\gtrsim s r'/\sqrt t$,
+and elsewhere $w(r')\gtrsim st$. The squared error is at most four.
+Splitting the inner region again at $h>0$ gives
+\[
+ \mathcal D(F)\lesssim \delta/t+h^k+\sqrt t\,\delta/h ,
+\]
+using $\Pr(\chi_k<h)\lesssim h^k$. If $h\ge\sqrt t$ the entire
+inner region is covered by the middle term. Take
+$h=(\sqrt t\,\delta)^{1/(k+1)}$ for $D>0$. This proves \eqref{eq:two}
+and the fixed-$s$ bound since $D\le2$. When $D=0$,
+\eqref{eq:frame} already gives equality with a projection direction.
+Conversely each such map has deficit zero by oddness.
+
+\paragraph{Necessity of both terms.}
+Use input dimension $k$ and $P=\omega$. Reversing the direction on $r\le h$ keeps
+oddness and centering, and costs $\mathcal D(F)\asymp_k h^k$,
+since $\E F\omega^{\mathsf T}=(1-2\Pr(r\le h))I/k$
+and hence the identity maximizes the trace pairing with this matrix
+for small $h$. Expansion around $P$ and positivity of
+$T_s$ give $D\le4\int_{r\le h}G\,d\gamma\le C_k s h^{k+1}/\sqrt t$.
+This proves sharpness at fixed $s$. It also shows why dividing by
+$s$ matters. If one used $D/s^\alpha$ with $\alpha<1$, a fixed
+small $h$ would contradict the estimate as $s\downarrow0$. If $h=o(t^{3/2})$ the
+first term alone is insufficient even as $s\uparrow1$.
+
+For the other regime take a diagonal matrix $M$ with first entry
+one and other entries zero. Use
+$F=(I+\epsilon M)\omega/|(I+\epsilon M)\omega|$.
+The derivative at zero is $M\omega-(\omega\cdot M\omega)\omega$.
+It is nonzero and orthogonal in $L^2$ to every infinitesimal
+rotation $Q\omega$ with $Q$ skew-symmetric. Thus
+$\mathcal D(F)\asymp_k\epsilon^2$ for small $\epsilon$.
+Indeed any competing orthogonal matrix within $O(\epsilon)$
+in directional $L^2$ distance differs from the identity by
+$O(\epsilon)$ in matrix norm. Every subsequential limit of the
+rescaled difference is skew-symmetric. On the other hand,
+\[
+ D\le\langle F-P,(I-T_s)(F-P)\rangle
+ \le(1-s)\int |\nabla(F-P)|^2\,d\gamma
+ \le C_k(1-s)\epsilon^2 .
+\]
+The first inequality uses $G\le1$, the second follows on Hermite
+degrees, and the last follows from the angular derivative bound
+$O_k(\epsilon)$ and $\E r^{-2}=1/(k-2)$. Keeping $\epsilon$ fixed
+and sending $s$ to one rules out the second term alone.
+
+\paragraph{Countable Gaussian products.}
+For countably many inputs, with row norms and Frobenius norms defined by summing over all coordinates, take conditional
+expectations onto the first $n\ge k$ coordinates. These ball
+maps converge in $L^2$, so their deficits converge. Distance
+to the frame family in the full space is continuous and is no
+larger than the corresponding finite-dimensional distance.
+This proves the estimates. The family is closed in $L^2$.
+Indeed projection onto the first Hermite level sends the
+direction of the frame $J$ to $(\E\chi_k/k)JX$. Convergence
+of directions therefore forces convergence of the frames in
+row norm, and the orthonormality identities pass to the limit.
+Normalization converges in probability since the limiting
+projection is almost surely nonzero. The converse follows from
+the joint Gaussian law.
+
+For clarity, the sharpness examples persist even if competitors may
+use infinitely many additional coordinates. For a map $F$ depending
+only on the first $k$ inputs and a competing frame $J=(J_0,J_1)$ split
+after column $k$, projection onto the exterior first Hermite level
+gives $\|J_1\|_{\rm F}\lesssim\|F-P_J\|_2$. Since
+$J_0J_0^{\mathsf T}=I-J_1J_1^{\mathsf T}$, a polar factor $O$ of $J_0$
+satisfies $\|J_0-O\|_{\rm F}\le\|J_1\|_{\rm F}$, by
+$(1-\sigma)^2\le1-\sigma^2$ for $0\le\sigma\le1$.
+The chord estimate above then shows
+$\|F-P_{(O,0)}\|_2\lesssim\|F-P_J\|_2$.
+Thus the order of the distance cannot improve.
+
+\end{proof}
+
+\subsection{Two endpoint consequences}
+The argument retained the stronger deficit $D_{\rm odd}$ in
+\eqref{eq:ball}. Every upper bound on the distance therefore holds
+with $\delta=D_{\rm odd}/s$, even for unbalanced maps. The distinction
+matters as $s\downarrow0$ because $D$ itself contains $|\E F|^2$.
+
+\begin{corollary}[First Hermite level]\label{cor:first}
+For any measurable ball map as in Theorem~\ref{thm:main},
+\[
+ \frac{(\E\chi_k)^2}{k}
+       -\|\E F(X)X^{\mathsf T}\|_{\rm F}^2
+ \ \ge\ c_k\,\mathcal D(F)^{1+1/k}.
+\]
+The power cannot be decreased.
+\end{corollary}
+\begin{proof}
+The left side is the limit of $D_{\rm odd}/s$, by the Hermite
+expansion and the first coefficient of a projection direction.
+This limit lies in $[0,1]$, so \eqref{eq:two} with the stronger
+deficit gives the result. The reversal on $r\le h$ has limiting
+deficit at most $C_k h^{k+1}$ and distance squared of order $h^k$.
+\end{proof}
+
+The nonnegativity alone also follows by duality. For
+$\|M\|_{\rm F}=1$, $\E F(X)\cdot MX\le\E|MX|$.
+Concavity in the squared singular values and permutation symmetry
+give $\E|MX|\le\E\chi_k/\sqrt k$. The corollary quantifies
+the loss in this inequality for the optimizing choice of $M$.
+
+\paragraph{The opposite endpoint.}
+For the minimum over all ball maps we obtain
+\[
+ \inf_F S_{-s}(F)=-1+\frac{k-1}{k-2}(1-s)+o(1-s).
+\]
+Indeed the coefficient is the Gaussian Dirichlet energy of a
+projection direction, computed below. By \eqref{eq:two} any family
+with deficit $o(1-s)$ approaches the frame family even when the
+input dimensions vary.
+
+\begin{corollary}[Sharp Gaussian energy bound]\label{cor:energy}
+For an odd sphere-valued Gaussian Sobolev map $F$ with $k\ge5$
+and $m\ge k$,
+\[
+          \int|\nabla F|^2\,d\gamma_m
+             \ge \frac{k-1}{k-2}+c_k\mathcal D(F).
+\]
+The minimizers are precisely the normalized frame projections.
+\end{corollary}
+\begin{proof}
+For odd maps $D=f_k(s)-S_s(F)$. Divide by $1-s$ and let $s\uparrow1$.
+The Hermite multipliers $(1-s^j)/(1-s)$ increase to $j$.
+The derivative of $x\mapsto x/|x|$ in the projected coordinates
+is $(I-\omega\omega^{\mathsf T})/r$, whose squared Frobenius norm
+is $(k-1)/r^2$. The energy of $P$ is therefore
+$(k-1)\E r^{-2}=(k-1)/(k-2)$. Apply \eqref{eq:two},
+whose second term vanishes.
+\end{proof}
+
+\paragraph{What remains open here.}
+In dimensions five and six the negative scalar directions in
+Section~\ref{sec:blocks} survive the choice of plane. The estimates
+succeed because a sphere-valued map cannot use those directions freely.
+In dimension four the same obstruction occurs, and the elementary
+linear bound $G-V_{1,2}\ge 2(k-4)W$ loses its positive margin at four.
+The short-axis inequality in Appendix~\ref{app:angular} still holds
+there. A possible route in dimension four is to combine that geometry
+with a different radial comparison for the first harmonic.

@@ -1,0 +1,117 @@
+\clearpage
+\section{An angular estimate in dimension six}\label{app:six}
+Let the parameters include a random variable
+$x$ stochastically dominating $0.99\chi_4^2$, and take $\omega$ independently and uniformly on $S^5$. For each parameter take a
+measurable unit vector field $F(\omega)$ with odd and even parts
+$o,e$ in $\omega$. For any fixed matrix $A$ with
+$\|A\|_{\rm F}^2\le6$, put
+\[
+ b=\E_\omega e,\quad u=|b|^2,\quad R=\E_\omega|e-b|^2,\quad
+ T=\E_\omega|o-A\omega|^2.
+\]
+Here $A$ is common to all parameter values.
+
+\begin{lemma}\label{lem:angglobal}
+With $c=1.001$ one has $\E S\ge0$ where
+$S=4T+10R+(x-c)u$.
+\end{lemma}
+\begin{proof}
+Let $M^2=\|A\|_{\rm F}^2/6$, $L=1-M^2$, and let $h$ be the
+least singular value. Write $d=M^2-h^2$.
+On $x\ge c$ the integrand is at least
+\[
+        \min(4,x-c)\E_\omega (|A\omega|-1)^2 ,
+\]
+by orthogonality of odd and even functions and the reverse
+triangle inequality. The integral of $\min(4,(x-c)_+)$ is at
+least $9/4$. Indeed with $a=c/1.98$, $b_0=(4+c)/1.98$ its
+lower bound from the comparison distribution equals
+$1.98[(2+a)e^{-a}-(2+b_0)e^{-b_0}]$. One may bound the exponentials
+of the positive arguments through degree 17 with a geometric
+tail of ratio at most $b_0/19$ starting at degree 18.
+Average the five remaining squared singular values keeping
+$h^2$ fixed. This can only decrease the spherical expectation
+by convexity of $(\sqrt v-1)^2$ in $v$ and permutation symmetry.
+After this averaging $v=|A\omega|^2\le6/5$ with variance
+$d^2/20$ by spherical fourth moments. Thus
+\begin{equation}\label{eq:positive6}
+    \E[S\mathbf1_{\{x\ge c\}}]\ge\frac12(L^2+d^2/20),
+\end{equation}
+since $(9/4)/(1+\sqrt{6/5})^2>1/2$.
+
+For $x<c$ let $\lambda=c-x$. If $u=0$ the integrand is
+nonnegative. Otherwise set
+\[
+ n=b/\sqrt u,\quad q=\|n\cdot o\|_2,\quad
+ a=\|n\cdot A\omega\|_2\ge H=h/\sqrt6 .
+\]
+The norms here are angular. Since $e\cdot o=0$ pointwise and
+$|o|\le1$, we have $u q^2\le R$. Splitting parallel and
+perpendicular to $n$ and putting $y=\sqrt{1-u-R-q^2}$ gives
+\[
+ T\ge (a-q)^2+(\sqrt{M^2-a^2}-y)^2.
+\]
+For $B=(\lambda-10q^2)_+/(1+q^2)$ we have
+$10R-\lambda u\ge-B(1-q^2-y^2)$, since
+$(1+q^2)u\le u+R$. Minimize first the resulting quadratic in
+$y$, allowing all real $y$. The lower bound becomes
+\[
+ 4(a-q)^2+\frac{4B(M^2-a^2)}{4+B}-B(1-q^2).
+\]
+Minimizing next over $a\ge H$ gives
+\begin{equation}\label{eq:negative6}
+ -S\le\frac{B(4L+B)-(4H-q(4+B))_+^2}{4+B}.
+\end{equation}
+
+Only $B>0$ can contribute. Set $\alpha=(4L+\lambda)/(4+\lambda)$.
+Since $B\le\lambda-10q^2$ and $0\le L\le1$, the last expression
+is at most
+\[
+ \alpha(\lambda-10q^2)-
+                \frac{(4H-q(4+\lambda))_+^2}{4+\lambda}.
+\]
+Maximizing in $q$ by completing a square yields
+\[
+ (-S)_+\le\alpha\left[\lambda-
+ \frac{160H^2}{16+18\lambda+\lambda^2+40L}\right]_+.
+\]
+Suppose $\E S\le0$, and start with $Z=1$ bounding
+$\sqrt{L^2+d^2/20}$. Then $L\le Z$ and
+$h^2=1-L-d\ge1-4.6 Z$ by Cauchy--Schwarz. Put
+\[
+ B_0=\frac{80(1-4.6Z)_+}{3(35.1+40Z)},\qquad
+ C_0=\frac{19}{35.1+40Z}.
+\]
+Since $x^2\le cx$ on this region, the denominator in the last
+bound is at most $35.1+40Z-19x$. Consequently
+\[
+ (-S)_+\le\frac{c+4Z}{5}[c-B_0-(1+C_0B_0)x]_+ .
+\]
+The envelope decreases with $x$. Integrate against
+$0.99\chi_4^2$ using the density bound $x/3.9$ and
+\eqref{eq:positive6}. This gives the next bound $Z'$ whenever
+\[
+       (Z')^2\ge
+       \frac{(c+4Z)(c-B_0)^3}{58.5(1+C_0B_0)^2}.
+\]
+Direct rational substitution gives the following successive
+choices, listed in thousandths,
+\[
+  1000,\quad293,\quad194,\quad153,\quad112,\quad76,\quad50,
+  \quad34,\quad26,\quad22,\quad20.
+\]
+At $Z=0.020$ we have $4H-2L>1.51$. But for $B>0$,
+\[
+ \sqrt{B(4L+B)}+q(4+B)
+ \le 2L+\frac{(1-10q^2)(1+q)}{1+q^2}+4q+0.002
+ \le 2L+1.502 .
+\]
+Here $q<1$ and the last inequality reduces to
+$1-10q+23q^2+12q^3\ge0$. Expanding at $1/5$ bounds this
+polynomial below for $q\ge0$ by
+$2/125+(16/25)(q-1/5)+23(q-1/5)^2>0$.
+Thus \eqref{eq:negative6} excludes any negative inner contribution,
+proving the lemma. The file \texttt{sixglobal.py} checks the rational
+steps and also integrates a rectangular upper bound on
+\eqref{eq:negative6} directly as a separate verification.
+\end{proof}

@@ -1,0 +1,405 @@
+\clearpage
+\section{The angular comparison in dimension five}\label{app:angular}
+The optimization in Lemma~\ref{lem:averagefive} runs over arbitrary
+measurable sphere maps and all matrices of bounded Frobenius norm.
+We first reduce it to a translated spheroid with one short axis.
+A closed formula for its average radius then makes finite bounds
+possible.
+
+\subsection{A sharp angular reduction in dimension five}
+Write $\omega=(w,\omega')$ for a uniform point on $S^4$.
+We first locate the direction of the translation that maximizes
+an average norm.
+
+\begin{lemma}\label{lem:orientationfive}
+For a real $5$ by $5$ matrix $H$, let $e$ be a unit left
+singular vector for its least singular value. For all unit
+$v$ and all $y\ge0$,
+\[
+     \E|H\omega+yv|\le\E|H\omega+ye|.
+\]
+\end{lemma}
+\begin{proof}
+Use left singular coordinates and write
+$D=HH^{\mathsf T}=\operatorname{diag}(d_1,\ldots,d_5)$.
+By approximation we may assume $0<d_1<d_j$ for $j>1$.
+By reflection take $v_1\ge0$, and assume $y>0$.
+For an independent uniform $\theta\in S^4$, put
+$q=(\theta^{\mathsf T}D\theta)^{1/2}$,
+$u=yv\cdot\theta$, and $\phi(q,u)=\E|qw+u|$.
+Then
+\[
+ J(v):=(\E|w|)\E |H\omega+yv|
+       =\E_\theta\phi(q,u),\qquad
+ \phi_q(q,u)=\tfrac38(1-u^2/q^2)_+^2.
+\]
+The identity follows by taking the absolute scalar projection
+onto $\theta$ and averaging. For the derivative integrate
+$w\operatorname{sign}(qw+u)$ against the density
+$3(1-w^2)/4$ on $[-1,1]$.
+
+Move $v$ on the unit sphere by $\dot v=\Omega v$, where
+$\Omega$ is skew with
+$\Omega_{1j}=v_j/(d_j-d_1)$ for $j>1$ and all entries away
+from the first row and column zero. At the instant of
+differentiation rotate $\theta$ by the same infinitesimal
+rotation, preserving its law and keeping $u$ fixed.
+Then $q\dot q=-\sum_{j>1}v_j\theta_1\theta_j$, whence
+\[
+ \dot J=-\tfrac38\sum_{j>1}v_j\E_\theta
+ \frac{\theta_1\theta_j
+   (\theta^{\mathsf T}(D-y^2 vv^{\mathsf T})\theta)_+^2}
+ {(\theta^{\mathsf T}D\theta)^{5/2}}.
+\]
+Differentiation is justified by $q\ge\sqrt{d_1}$.
+
+Put $S=\sum_{j>1}v_j\theta_j$ and
+$f_q(t)=(q^2-y^2t^2)_+^2$. Reflection of $\theta_1$ preserves
+$q,S$ and the law of $\theta$. Averaging the two expressions gives
+\[
+ \dot J=-\frac{3}{16}\E\frac{\theta_1 S}{q^5}
+ \bigl[f_q(S+v_1\theta_1)-f_q(S-v_1\theta_1)\bigr]\ge0.
+\]
+Indeed the difference of the squared arguments is $4v_1\theta_1 S$,
+and $f_q$ decreases with the squared argument. Finally
+$\dot v_1=\sum_{j>1}v_j^2/(d_j-d_1)$, so $v_1$ tends to one.
+Continuity gives the assertion also for singular matrices and
+repeated singular values.
+\end{proof}
+
+The proof works for every dimension $k\ge2$. The density of $w$
+is proportional to $(1-w^2)^{(k-3)/2}$, so the derivative becomes
+$(\E|w|)(1-u^2/q^2)_+^{(k-1)/2}$. The same reflection applies
+with power $(k-1)/2$ and denominator $q^k$.
+
+We next record the sharp reduction that motivates the certificate.
+In this subsection $\beta$ denotes the mean of a trial field and
+$D$ is a free coefficient. For $0\le x\le1$ and $y\ge0$ put
+\[
+ U_{x,y}(\omega)=
+ \frac{(xw+y,\omega')}{\sqrt{(xw+y)^2+1-w^2}},\qquad
+ \beta=\E U_1,\quad p=\sqrt5\,\E w U_1,\quad
+ t=\frac{\sqrt5}{2}\E\,\omega'\cdot U',
+\]
+where $U=(U_1,U')=U_{x,y}$. At $y=\infty$ use the constant
+first basis vector. Both $\beta$ and $p$ are nonnegative,
+by monotonicity in $y$ and in $w$ for the paired values
+$w,-w$, respectively. Indeed at a fixed $|w|$ the first
+component increases with $xw+y$. The first spherical
+harmonic of $U$ has matrix
+$\operatorname{diag}(\sqrt5 p,\sqrt5 t/2,\ldots,\sqrt5 t/2)$
+by reflection and permutation symmetry.
+
+\begin{proposition}\label{prop:affinefive}
+For a measurable $F:S^4\to S^4$ let $b=|\E F|$ and
+$Z=5\E F\omega^{\mathsf T}$. Let $A$ be any real $5$ by $5$
+matrix with least singular value $h$ and $\|A\|_{\rm F}^2=5M^2$.
+Put $a=h/\sqrt5$ and $c=\sqrt{M^2-a^2}$. For $0\le D\le8$,
+\begin{align*}
+ &\frac D5\|Z-A\|_{\rm F}^2+
+       8(1-\|Z\|_{\rm F}^2/5-b^2)\\
+ &\qquad\ge
+ \min_{\substack{0\le x\le1,\ 0\le y\le\infty\\ \beta(x,y)=b}}
+ \big\{D((p-a)^2+(t-c)^2)+8(1-p^2-t^2-b^2)\big\}.
+\end{align*}
+This bound is sharp given $M,h,b$.
+\end{proposition}
+\begin{proof}
+Set $H=DA+(8-D)Z$. Write $\sqrt5\lambda$ for the least
+singular value of $H$ and $5\mu^2$ for the sum of squares of
+the other four. If $\mu>0$, put $x=2\lambda/\mu\le1$ and
+choose $y$ so $\beta(x,y)=b$. This is possible by continuity
+and the values at zero and infinity. Assume first $b<1$,
+so $y$ is finite. With $v$ in the direction of the mean
+and $Y=\sqrt5\mu y/2$, we have
+\begin{align*}
+ \E F\cdot H\omega+Y b
+ &\le \E|H\omega+Yv|\\
+ &\le \tfrac{\sqrt5\mu}2\E\sqrt{(xw+y)^2+1-w^2}
+  = \lambda p+\mu t+Y b.
+\end{align*}
+Use any unit $v$ at zero mean. The second inequality uses
+Lemma~\ref{lem:orientationfive}, then Jensen conditionally
+on $w$ in right singular coordinates, averaging the squared
+length in the last four coordinates. The last equality
+uses $U_{x,y}$ as the supporting direction. The resulting
+bound $\E F\cdot H\omega\le\lambda p+\mu t$ holds directly
+if $b=1$, and with any $x$ and matching $y$ if $H=0$.
+
+Write $L=8-D$. The left side of the claim equals
+\[
+ 8(1-b^2)+DM^2-2\E F\cdot H\omega+L\|Z\|_{\rm F}^2/5 .
+\]
+For $L>0$, the last term is at least
+$((\lambda-Da)^2+(\mu-Dc)^2)/L$ by the singular value
+trace inequality applied to $H$ and $A$, and Cauchy--Schwarz
+on the four larger singular values. Completing the two
+squares in $\lambda,\mu$ gives the desired lower bound.
+If $L=0$, then $(\lambda,\mu)=D(a,c)$ and the same conclusion
+is immediate. Sharpness follows by taking $A$ diagonal with
+entries $\sqrt5 a,\sqrt5 c/2,\ldots,\sqrt5 c/2$ and taking
+$F=U_{x,y}$ at a minimizing pair. The minimum exists by
+continuity on the compactified parameter rectangle, by
+dominated convergence.
+\end{proof}
+\paragraph{An exact angular formula.}
+For $0\le x\le1$, $y\ge0$, define
+\[
+ H(x,y)=\E\sqrt{(xw+y)^2+1-w^2}.
+\]
+Then $p=\sqrt5 H_x$, $\beta=H_y$ and
+$t=\frac{\sqrt5}{2}(H-xH_x-yH_y)$ by differentiation
+under the integral, since the norm is Lipschitz and its argument is
+nonzero almost surely.
+For $y\ge x$, put $R=\sqrt{1-x^2+y^2}$. Comparing
+radicands gives
+\[
+           H(x,y)=R H(y/R,x/R).
+\]
+Here $0\le x/R\le y/R\le1$, so it suffices to treat the
+triangle $0\le y\le x\le1$.
+Write $u=\arccos(x)/\sqrt{1-x^2}$ and $d=x^2-1$.
+Throughout this triangle,
+\begin{align*}
+ H(x,y)&=C_0(x)+C_2(x)y^2+C_4(x)y^4,\\
+ C_0&=\frac{3((4x^2-3)u+2x^3-3x)}{16d},\\
+ C_2&=\frac{3((1-4x^2)u+2x^3+x)}{8d^2},\\
+ C_4&=\frac{(12x^2+3)u-2x^3-13x}{16d^3}.
+\end{align*}
+All values at $x=1$ are by continuity.
+
+Indeed, take $x<1$, $Q=1+y^2+2xyw+dw^2$,
+$J_i=\int_{-1}^1w^i Q^{-1/2}\,dw$. Completing the square
+gives $J_0=2u$. In detail the two arcsines in the integral
+have arguments $\sin(\arccos x\pm\arctan(y/\sqrt{-d}))$,
+with angles in $[-\pi/2,\pi/2]$ by $y\le x$. Integration
+of $(w^i\sqrt Q)'$ gives, omitting the first term at $i=0$,
+\[
+ -(i+1)d J_{i+1}
+ =i(1+y^2)J_{i-1}+(2i+1)xyJ_i-(x+y)+(-1)^i(x-y).
+\]
+Substitute $i=0,1,2,3$ into
+$4H/3=(1+y^2)(J_0-J_2)+2xy(J_1-J_3)+d(J_2-J_4)$
+to obtain the displayed coefficients.
+
+For evaluation at $x=1$ or nearby use
+\[
+ u=\sum_{j\ge0}a_j(1-x)^j,\qquad
+ a_0=1,\qquad a_{j+1}=\frac{j+1}{2j+3}a_j .
+\]
+Indeed the convergent series solves $(1-x^2)u'=xu-1$.
+The difference of two solutions is a constant times
+$(1-x^2)^{-1/2}$, so boundedness at one identifies the series.
+After cancellation of the indicated powers of $1-x$ in
+the three coefficients, all remaining series and derivatives
+converge uniformly by $a_j\le2^{-j}$.
+
+\subsection{A lower bound uniform in the matrix}
+\begin{proof}[Proof of Lemma~\ref{lem:averagefive}]
+Throughout this proof $\alpha$ and $\Phi$ are the coefficients
+defined after \eqref{eq:rows}, so $0<\alpha<6$. For fixed $\beta,\lambda,A$, the infimum over fields and rows
+is concave and nondecreasing in $\xi$. All the expressions are
+affine with nonnegative slopes since
+$0.989+0.8\beta-(1-\beta)2.015>0$. Thus stochastic domination
+reduces the problem to integrating this infimum against the comparison
+law. Concavity will let us bound that integral from below using chords.
+
+\paragraph{A support function of two variables.}
+Let $h$ be the least singular value of $A$ and let
+$d=\sqrt{(\|A\|_{\rm F}^2-h^2)/4}$. For $0\le x\le1$ put
+\[
+ K=\sqrt{(4+x^2)/5},\quad U=\frac{xh+4d}{5K},\quad
+ W_*=\frac{4(h-xd)^2}{5(4+x^2)},\quad L=8-\alpha .
+\]
+Thus $U^2+W_*=(h^2+4d^2)/5$. Define
+\[
+ H(x,y)=\E\sqrt{(xw+y)^2+1-w^2},\qquad
+ G_b(x)=K^{-1}\inf_{y\ge0}\big[H(x,y)-by\big].
+\]
+The quartic formula above gives an exact expression for $H$.
+At fixed $b$, a lower bound for the objective is the infimum
+over $x\in[0,1]$ of
+\begin{equation}\label{eq:dualfive}
+ 8(1-b^2-G_b^2)+\alpha (G_b-U)^2+\frac{8\alpha }{L}W_*+b^2 \Phi(u).
+\end{equation}
+To see this, complete a matrix square to write
+\[
+ \alpha T+8R=8(1-b^2)+\frac{\alpha}{5}\|A\|_{\rm F}^2+
+ \min_N\left\{\frac{\|N-\alpha A\|_{\rm F}^2}{5L}
+                       -2\E F\cdot N\omega\right\}.
+\]
+As in Proposition~\ref{prop:affinefive}, let $x$ be the least
+singular value of $N$ divided by the root mean square of the other
+four, and set $\rho=\|N\|_{\rm F}/\sqrt5$. Testing every translation
+$y$ shows that the pairing is at most $\rho G_b(x)$, and the matrix
+cost in braces is at least $[(\rho-\alpha U)^2+\alpha ^2W_*]/L$.
+For $N=0$ any $x$ works. Minimizing in $\rho$ gives
+\eqref{eq:dualfive}. Since $H(x,y)\ge y$, $G_b\ge0$.
+The expression decreases in $G_b\ge0$. Equivalently it is
+\begin{equation}\label{eq:dualalt}
+ 8(1-b^2)+b^2\Phi(u)+\frac{8\alpha }{L}\frac{h^2+4d^2}{5}
+     -\frac{(L G_b+\alpha U)^2}{L}.
+\end{equation}
+
+\paragraph{Concavity in the mean length.}
+For fixed $\lambda\ge0$, $\beta\in[0.365,0.8]$, $\xi\in[0,5]$
+and row in \eqref{eq:rows}, the function
+$b\mapsto b^2(\Phi(u)-8)$ with $u=\lambda(1-\beta)b^2$
+is strictly concave on $[0,1]$.
+Indeed half its second derivative is
+$\Phi-8+5u\Phi'+2u^2\Phi''$. Treating $u\ge0$ as free, this is
+separately affine in $\beta$, $\xi$, and the row,
+so it suffices to test the $24$ vertices.
+Set $D_0=100+43u+75u^2$, $N=D_0^4(\Phi-8)$,
+$A_1=N'D_0-4ND_0'$ and $A_2=A_1'D_0-5A_1D_0'$. The polynomial
+\[
+               -ND_0^2-5uA_1D_0-2u^2A_2
+\]
+is strictly positive on the nonnegative ray in each case.
+The integer check in \texttt{price.py} clears positive
+denominators and accepts a polynomial if all coefficients
+are positive. Otherwise for degree $d$ replace $p$ by
+$(1+x)^dp(x/(1+x))$ and $p(1+x)$, covering both parts
+of the ray. The check terminates with $40$ accepted
+coefficient lists in total.
+
+\paragraph{Upper bounds on the support function.}
+We use the quartic formula with 180-bit Arb ball arithmetic.
+At $x=1$ the coefficients are $(1,2/5,-1/35)$, also obtained
+by direct integration. For each pair of mesh coordinates the
+program proposes a binary64 upper value by adding $2\cdot10^{-11}$
+to a rounded midpoint and verifies that it exceeds the entire ball.
+
+At a grid point in $x$ replace $H$ by upper values $F_i$ at
+increasing translation nodes $y_i$ starting with zero. Use
+$K^{-1}\min_i(F_i-by_i)$ for $G_b$. The switch points
+$(F_{i+1}-F_i)/(y_{i+1}-y_i)$ are verified to increase strictly
+between zero and one. Between them \eqref{eq:dualalt} with
+this substitution is concave in $b$ by the concavity computation
+above. Thus only the switch points and the two endpoints
+need testing.
+
+For interpolation in $x$ the unnormalized support $K G_b$ is
+convex by joint convexity before minimization in $y$.
+Consequently $K(LG_b+\alpha U)$ is bounded above by the chord
+of the upper values. On an interval of length $\Delta x$,
+the square of the chord of $K$, divided by $K^2$, is at
+most $1+(\Delta x)^2/16$ by interpolating $K^2$.
+The upper values of $LG_b+\alpha U$ are at most $8\cdot1.11$,
+using the test $y=0$, $F_0/K<1+10^{-7}$, $0\le h\le1$ and
+$0\le d\le1.125$. In detail, the chord for the numerator is bounded by the
+larger endpoint ratio times the chord for $K$. After squaring,
+the extra loss in \eqref{eq:dualalt} is at most
+$(8\cdot1.11)^2(\Delta x)^2/(16L)$. As $L>2$, it suffices to subtract
+$2.6(\Delta x)^2$ from both endpoint lower bounds, using
+the larger adjoining mesh size at an interior node.
+
+\paragraph{Integrating the bound.}
+For $\xi$ use the nodes, in hundredths,
+\[
+ 0,2,5,10,15,20,30,40,50,65,80,100,120,150,180,220,260,300,360,430,500.
+\]
+At each node minimize the lower bounds over angular grid
+points and rows. Integrate their piecewise linear interpolant
+against the comparison law. For $z=\sqrt{\xi/(2q)}$, $q=0.989$, the
+distribution function and truncated first moment of
+$q\chi_3^2$ are
+\[
+ F=\operatorname{erf}(z)-v,\qquad H=3qF-2qz^2v,\qquad
+ v=2ze^{-z^2}/\sqrt\pi .
+\]
+Take differences across each interval and give the remaining
+tail mass to the last point. The code encloses the resulting
+weights using 160-bit Arb arithmetic.
+
+We also interpolate in the matrix parameters. On a rectangle
+of sides $\Delta h,\Delta d$ use a common $\beta,\lambda$.
+For fixed $x,b,\xi$ and row, the expression \eqref{eq:dualalt}
+minus $24(h^2+4d^2)/5$ is concave in $(h,d)$ since $8\alpha /L<24$.
+Hence the lower bounds at the four corners interpolate with
+loss at most
+\[
+                1.2\big((\Delta h)^2+4(\Delta d)^2\big).
+\]
+This step uses the formula even at infeasible corners such as
+$h>d$. Only at a feasible interior or boundary point do we
+pass from that formula to the original angular cost at the
+$\xi$ nodes. Then we interpolate in $\xi$ by concavity of the
+original infimum. All integration weights are nonnegative.
+Thus the four weighted corner sums need only exceed the
+displayed loss.
+
+\paragraph{The nearly orthogonal region.}
+If $h\ge0.995$, then $0.995\le d\le1.002$.
+Use the parameters in the last assertion and $\xi=0$.
+For $b\le0.02$, $g(u)\ge2.014$ and $|a(u)|\le2.015$,
+so $\Phi(u)\ge-1.954$ at every row by substitution.
+For $b>0$ let $v$ be the mean direction and $o,e$ the odd
+and even angular parts. Set $p=\|v\cdot o\|_2$ and
+$p_0=0.995/\sqrt5$. Projecting $v$ onto $o^\perp$ and using
+$|o|\le1$ gives $B\le(B+R)(1-p^2)$.
+Also $\sqrt{T+R}\ge(p_0-p)_+$, and in fact
+$\sqrt T\ge(p_0-p)_+$ by using the first angular component
+of $o$ alone. By convexity of $8p^2/(1-p^2)$ and its value
+and slope at $p_0$,
+\[
+ 8R\ge (1.975-11.2\sqrt T)B .
+\]
+Completing the square gives nonnegativity since
+$0.021>11.2^2(0.02)^2/(4\cdot2.2499)$. The case $b=0$ is
+immediate. For larger $b$ the calculation uses all switch
+points above $0.015$ and the endpoint $1$, verifying that
+each list has a switch point strictly between $0.0151$ and
+$0.0199$. With matrix grid step $0.001$ the smallest computed lower bound,
+rounded down to a multiple of $10^{-10}$, is $9.0437\cdot10^{-6}$.
+The acceptance threshold is $6.3\cdot10^{-6}$ and the interpolation
+loss is at most $6\cdot10^{-6}$.
+
+\newpage
+\paragraph{Finite verification and roundoff.}
+The file \texttt{angularfive.py} starts with $[0,1]\times[0,1.125]$,
+ignoring boxes entirely in the preceding region or excluded by
+$d\ge h$ and $h^2+4d^2\le5$. It quarters a box unless it
+certifies the four corners with a surplus of $2\cdot10^{-7}$.
+With $v$ equal to one minus the midpoint in $h$, it tries
+$\beta=\min(0.78,0.365+0.4v+0.7v^2)$ to four decimals and
+$\lambda=\min(3.5,1.34\cdot0.635/(1-\beta))$ to five.
+Choices of parameters only propose witnesses. The check
+terminates with 370 accepted rectangles and 1\,693 individual
+corner tests including rejected trials.
+
+For reproducibility, the mesh parameter $\kappa$ is respectively
+$0.065,0.04,0.024,0.013,0.007$ according as one minus the
+left endpoint in $h$ first reaches $0.15,0.06,0.025,0.012,0$
+in that list. Use $0.02$ in the nearly orthogonal region.
+Step from $x=1$ down to zero by $\kappa(1.03-x)$, clipping
+the last step. Step from $y=0$ by $\kappa(0.024+y)$ until
+reaching three, then multiply by $1.1$ until reaching 128.
+For speed, lower bounds may be capped from above at each
+$\xi$. For fixed angular data \eqref{eq:dualfive} increases with
+$\xi$, including after the mesh correction. Thus entries already
+above the common cap at zero can be omitted at all nodes.
+The program includes the cap itself in each minimum.
+
+The stored mesh coordinates and upper values are exact dyadic
+numbers. All decimal coefficients and the matrix coordinates in the
+near region are enclosed as rationals. The module \texttt{enclose.py}
+uses binary64 basic operations and square roots with each endpoint
+rounded out by one additional representable step. Interval differences
+and quotients enclose the switch points, and interval bounds verify
+their strict ordering, positivity of the support upper values and
+the required bound on $F_0/K$.
+
+For efficiency, at $\xi=0$ we store a lower endpoint of the corrected
+expression \eqref{eq:dualfive}. To it we add lower bounds for
+\[
+ \xi\left\{0.49(G_b-U)^2+B[0.989+0.8\beta-(1-\beta)g(u)]\right\}
+ +\left(\frac{8\alpha (\xi)}{8-\alpha (\xi)}-\frac{8\alpha (0)}{8-\alpha (0)}\right)W_* .
+\]
+Here $G_b$ denotes the substituted upper value. The factors are
+nonnegative, so only downward rounding is needed at this last step.
+The cap can be any dyadic number since it only weakens the bound.
+Arb encloses the weighted sum of the dyadic lower bounds and compares
+it with the exact interpolation loss and surplus. All 598\,279 support
+upper bounds and all rectangle tests pass. This proves the lemma.
+\end{proof}

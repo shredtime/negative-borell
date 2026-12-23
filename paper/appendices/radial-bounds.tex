@@ -1,0 +1,350 @@
+\clearpage
+\section{Verification of the radial inequalities}\label{app:rad}
+The three estimates separate the two-radius inequality, the dependence
+on $s$ at fixed $z$, and the remaining dependence on $z$. All decimal
+constants in the inequalities denote exact rationals.
+\subsection{A two-radius inequality}
+\begin{proof}[Proof of Lemma~\ref{lem:youngstar}]
+We give the polynomial certificate used in \texttt{young43.py}.
+In this proof $s,t$ are local variables, with $t=\tau$ of Lemma~\ref{lem:youngstar}.
+By symmetry and continuity assume $t>1$, $x>0$. Write
+$s=t-1$, $z=x^2$, $y=x'/x$, and $m(z)=200(100+43z+75z^2)^2$.
+Test the polynomial
+\[
+ H(s,z,y)=2t^3 m(z)^2m(zy^2)^2
+       [P_z(t)+y^2P_{zy^2}(1/t)-2y].
+\]
+The difficulty is the zero at $s=0$, $y=1$. Use the coordinates
+$k=(y-1)/s$, $r=k+a(z)$. The following are polynomials,
+with exact division checked in the script,
+\[
+ K(s,z,k)=H(s,z,1+sk)/s^2,\qquad
+ L(s,z,r)=m(z)^{18}K(s,z,r-a(z)).
+\]
+Here $K$ has degree $18$ in $k$ and the shift moves the zero
+of $K(0,z,\cdot)$ to $r=0$.
+
+Let $I=[0,1/8]$, $J=[0,1]$, $U=[0,\infty)$.
+In each row below $z$ runs freely in $U$, and the two other
+variables and ranges are indicated. For the last three rows
+the two counts are for $\epsilon=1,-1$, respectively.
+\[
+\begin{array}{lcc}
+\toprule
+\text{polynomial}&\text{domain}&\text{leaves}\\
+\midrule
+ H(s,z,y)&(s,y)\in [1/8,\infty)\times U&351\\
+ (3+w)^6 H((1-y)/(3+w),z,y)/(1-y)^2 &(w,y)\in U\times J&1\\
+ K(s,z,k)&(s,k)\in I\times[3,\infty)&1\\
+ L(s,z,\epsilon v)&(s,v)\in I\times[1/8,6]&48,\ 1\\
+ L(s,z,\epsilon s v)/s^2&(s,v)\in I\times J&7,\ 1\\
+ L(wv,z,\epsilon v)/v^2&(w,v)\in J\times I&22,\ 1\\
+\bottomrule
+\end{array}
+\]
+The second row covers $k\le-3$. For $|k|\le3$ we have
+$|r|\le6$ since $|a|\le2.015$. When $|r|\le1/8$ the last two
+rows split at $|r|=s$. Thus the table covers the domain.
+
+For each finite interval $[c,d]$ substitute
+$(c+dX)/(1+X)$, clearing the denominator to the polynomial
+degree in that variable. For $[c,\infty)$ use $c+X$.
+Accept a box when all resulting coefficients are nonnegative.
+Otherwise subdivide in one variable by the two substitutions
+$X\mapsto X/(2+X)$ and $X\mapsto1+2X$, again clearing
+denominators. Cycle through the last, middle and first variables
+in that order. All substitutions preserve coverage of the
+nonnegative ray in the union of the two children. The table
+reports the terminal counts using integer arithmetic.
+This proves the first inequality. Take $x'=0$ and use continuity
+to obtain the second.
+\end{proof}
+\subsection{The coefficients of the correlation correction}
+\begin{lemma}\label{lem:fiveslopes}
+Use $a=a(u), g=g(u)$ of Lemma~\ref{lem:youngstar}, $u\ge0$,
+and $V_{\ell,j}=V((\ell+j)/2,(3+\ell-j)/2)$, where
+$V(\alpha,\gamma)=\E(1-Y_\alpha/z)_+^\gamma$ for $z>0$ and
+unit-scale gamma $Y_\alpha$. For $0.993\le s<1$ set
+\[
+ \psi=\frac{1-s^{1.8}}{1-s},\qquad
+ \theta=\frac{s^{-0.2}-1}{1-s},\qquad
+ A_T=\frac{1-\sqrt s}{1-s}V_{1,1.5}.
+\]
+For $0.365\le\beta\le0.8$ define
+\begin{align*}
+ \Delta={}&0.7(1+s)V_{2,-1}
+       +(-1.6-1.5g+a^2/2)V_{2,0}\\
+ &+(2.2+(g-a^2)/2)s^{-1}V_{2,2}
+       -0.5(1+s)s^{-2}V_{2,3},\\
+ A_B={}&\beta\psi V_{0,1.2}
+       +(1-\beta)[\Delta-\theta(V_{0,1.2}-V_{2,1.2})].
+\end{align*}
+Then
+\[
+ A_T\ge0.498 V_{1,2},\qquad
+ A_B\ge[0.99+0.8\beta-(1-\beta)g]V_{1,2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $\delta=1-s$. Taylor's formula and elementary multiplication
+give
+\begin{align*}
+ \psi&\ge1.8-0.73\delta,&
+ \theta&\le0.2+0.122\delta,\\
+ 1/s&\ge1+\delta,&
+ (1+s)/(2s^2)&\le1+1.525\delta .
+\end{align*}
+For the first line use $0.72s^{-0.2}<0.73$ and
+$0.12s^{-2.2}<0.122$ on this interval.
+We have $V_{0,1.2}\ge V_{2,1.2}$ by gamma addition, and
+$|a|\le g\le 2.015$ gives $2.2+(g-a^2)/2>0$.
+Thus these four replacements give a lower bound on $A_B$.
+The resulting difference from the target is affine separately
+in $\delta,\beta$ and the pair $(g,a^2)$.
+It suffices to take endpoints in $\delta,\beta$ and vertices of
+$0\le a^2\le 2.015g$, $0\le g\le2.015$.
+For $A_T$ it suffices to show $V_{1,1.5}\ge0.996 V_{1,2}$.
+This gives thirteen linear inequalities in the $V$ functions.
+
+Here are details of the integer check in \texttt{fiveslopes.py}.
+For $z\ge128$ use
+\[
+ V(\alpha,\gamma)\ge 1-\max(1,\gamma)\alpha/z,
+ \qquad
+ V(\alpha,\gamma)\le 1-\gamma\alpha/z+3\alpha(\alpha+1)/z^2
+ \quad (1\le\gamma\le3).
+\]
+The lower bound holds also for $\gamma<1$. For the upper bound
+interpolate $(1-v)_+^\gamma$ in $\gamma$ between consecutive
+integers by convexity and use the binomial formula for $v\le1$.
+For $v>1$ the upper polynomial is positive.
+Only $\gamma\ge1$ occurs with a negative coefficient.
+The resulting concave quadratic in $1/z$ is positive at
+both endpoints in each row.
+
+For smaller $z$ use the positive series
+\[
+ V(\alpha,\gamma)=z^\alpha
+    \frac{\sum_{n\ge0} c_n z^n/n!}{\sum_{n\ge0}z^n/n!},
+ \qquad c_n=\frac{\Gamma(n+\gamma+1)}
+                   {\Gamma(n+\gamma+\alpha+1)} ,
+\]
+obtained by expanding the exponential in the gamma integral
+after factoring out $e^{-z}$. The coefficients decrease and
+$c_0\le1$. For $V_{2,-1}$ and $V_{1,1.5}$ their initial values
+are at least $0.51$ and $0.3$, respectively. Thus for
+$z\le1/1024$ use the zeroth term times $e^{-z}\ge1-z$ for
+these two functions, and $V(\alpha,\gamma)\le z^\alpha$
+for negative terms. The lower bound for each $A_B$ difference
+is at least
+\[
+ 0.2(1.39)(0.5)\sqrt z-3z-2z^{3/2}-z^{5/2}>0,
+\]
+and $0.3(1-z) z^{5/4}>0.996 z^{3/2}$.
+
+On $[2^{-10},2^7]$ divide each dyadic interval into $128$ equal
+pieces. All $V$ increase with $z$. Take positive terms at the
+left endpoint and negative terms at the right. Enclosing the
+series through $n=384$ gives a minimum lower bound of
+$4958\cdot10^{-8}$. Both omitted sums are at most twice the
+last denominator term by the ratio bound. All recurrences
+round outward in units of $10^{-32}$, with $z^{1/20}$ bounded
+by integer bisection. For clarity, initial gamma values at
+$x=k/20$ are evaluated up to the common factor $e^{1024}$
+using
+\[
+ e^{1024}\int_0^{1024} r^{x-1}e^{-r}\,dr
+  =2^{k/2}\sum_{j\ge0}a_j,\qquad
+ a_0=1/x,\qquad a_j=1024a_{j-1}/(x+j).
+\]
+Use integer square roots, sum through index $2048$ and bound
+the omitted sum by twice the last term. The omitted gamma tail
+relative to $\Gamma(x)$ is at most $2^x e^{-512}<10^{-32}$,
+by taking out $e^{-512}$ and scaling the remaining exponential.
+This completes the verification.
+\end{proof}
+\subsection{Six simultaneous comparisons}
+\begin{lemma}\label{lem:centerstar}
+Use the notation of Lemmas~\ref{lem:youngstar} and~\ref{lem:fiveslopes}.
+Set $G=V_{1,0}$ and $W=V_{1,2}/(4z)$, and write $U_i=V_{2,i}$.
+Define
+\begin{align*}
+ 10M_0&=7U_{-1}-16U_0+36U_1-22U_2+5U_3,\\
+ 10M_1&=15U_0-20U_1+5U_2,\qquad
+ 10M_2=5U_0-10U_1+5U_2,\\
+ M&=M_0-g M_1+a^2 M_2 .
+\end{align*}
+For each $z>0$ there is a convex combination $(j,f,c,\mu,\nu)$
+of the rows in \eqref{eq:rows}
+such that for all $0.365\le\beta\le1$ and all $u\ge0$,
+with $a=a(u)$ and $g=g(u)$,
+\begin{align*}
+ G-V_{1,1.5}&\ge W(2.25+1.5j),\\
+ G-V_{0,1.2}+(1-\beta)(V_{2,1.2}-M)
+  &\ge W\big[2.16\beta-4+f\\
+  &\hspace{16mm}+(1-\beta)((3+\mu)g-(1-\nu)a^2-c)\big].
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+We give details of the finite verification in \texttt{centerstar.py}.
+Consider the ten entries
+\[
+ G,\quad V_{1,1.5},\quad V_{0,1.2},\quad V_{2,1.2},\quad
+ U_{-1},U_0,U_1,U_2,U_3,\quad W .
+\]
+The admissible vectors form a convex cone for $W>0$.
+Indeed, for a positive sum of vectors, average their witnesses
+using the corresponding contributions to $W$ as weights.
+Also one may subtract any common constant from the first nine
+entries. These facts allow us to verify the lemma on boxes about
+the control points of polynomial curves in the ten entries.
+
+For each box take the lower endpoint of $G-V_{1,1.5}$,
+divide by the positive upper endpoint of $W$, subtract $2.25$
+and divide by $1.5$. The result is checked to be nonnegative.
+Cap it at $0.85$ to obtain $j$ and interpolate the other
+coordinates linearly between adjacent rows.
+It remains to check the second inequality at both endpoints of
+the $\beta$ interval. In its difference between left and right
+sides, take separate lower bounds on the coefficients of
+$1,g,a^2$ using the box. Multiply by $(200+86u+150u^2)^4$
+to get a polynomial of degree at most eight.
+After substituting $u=y/(1-y)$ and multiplying by $(1-y)^8$,
+check nonnegativity of its Bernstein coefficients on $[0,1]$,
+bisecting as needed. All checks close within fourteen bisection
+levels. In the following construction the count of boxes is
+$1+26\cdot64\cdot6+12=9997$.
+
+\paragraph{The bounded range.}
+For $2^{-20}\le z\le64$ use the intervals
+$[z_0,z_0(1+1/r)]$ with $z_0=2^i r/64$,
+$-20\le i<6$, $64\le r<128$, for integers $i,r$.
+Divide all entries by $z^\delta$ with
+$\delta=1/2$ for $i<0$, zero otherwise.
+Each resulting entry is $4^{-h}z^{-h-\delta}V(\alpha,\gamma)$,
+where $h=1$ for $W$ and zero otherwise.
+In the variable $v=(z-z_0)/z_0$ the Taylor coefficient of order
+$d$ at zero is
+\[
+ 4^{-h}z_0^{-h-\delta}
+ \sum_{\ell=0}^d
+ \binom{\alpha-h-\delta}{d-\ell}\binom{-\alpha}{\ell}
+ V(\alpha+\ell,\gamma)\big|_{z=z_0}.
+\]
+Indeed, scale the gamma integral to $[0,1]$, expand the
+power of $1+v$ and differentiate the exponential.
+Truncate at degree five. The remainder is bounded by
+\[
+ 4^{-h}r^{-6}\sum_{\ell=0}^6
+ \left|\binom{\alpha-h-\delta}{6-\ell}
+ \binom{-\alpha}{\ell}\right|.
+\]
+Apply the same coefficient formula at an intermediate point,
+using $z_0/z\le1$ and
+$z^{-h-\delta}V(\alpha+\ell,\gamma)\le1$.
+The last bound follows below one by dropping the exponential in
+the scaled gamma integral, whose leading coefficient is at most
+one. For the $k$th Bernstein control point of degree five, sum
+the Taylor coefficients through order $k$ with weights
+$\binom{k}{d}/(\binom5d r^d)$.
+Use the remainder bound in every box.
+
+\paragraph{Rounding.}
+For shape $p=\alpha+\ell$, compute the values above from
+\[
+ V(p,\gamma)=z^p
+ \frac{\sum_{j\ge0} c_j z^j/j!}{\sum_{j\ge0}z^j/j!},
+ \qquad
+ c_0=\frac{\Gamma(1+\gamma)}{\Gamma(1+p+\gamma)},\qquad
+ c_j=c_{j-1}\frac{\gamma+j}{p+\gamma+j}.
+\]
+For $\ell=0$ replace each $e^{256}\Gamma(x)$ by
+\[
+ 256^x\sum_{j=0}^{1024}
+ \frac{256^j}{x(x+1)\cdots(x+j)}
+\]
+using the twentieth root rounded down at scale $R=10^{48}$.
+Here $1\le x\le 4.5$. The error before root rounding is below
+$10^{-80}$ in relative value. The omitted integral before
+multiplication by $e^{256}$ is at most
+$\int_{256}^\infty t^4e^{-t}\,dt$ and $\Gamma(x)\ge e^{-2}$.
+The series tail after multiplication is bounded by
+$2\cdot256^5\,256^{1025}/1025!$.
+The root error is at most $90/R$ in relative value.
+The script checks the resulting ratios are below one, and
+uses the gamma recurrence for the shifted values.
+
+Truncate the two Poisson series at $256$.
+The absolute tail of either is below
+$2\cdot64^{257}/257!<2\cdot10^{-45}$.
+Round down at scale $R$ at each coefficient and weight update.
+Then coefficient errors are below $500/R$, and the error in each
+weight is at most $e^z/R$ by propagating the recurrence.
+The twentieth root used to compute $z^{p-h-\delta}$ has
+relative error at most $2/R$ and the power is at most $150$.
+Since $z^{p-h-\delta}\le 64^{7.5}$, the total errors in
+$z^{-h-\delta}V(p,\gamma)$ are below $10^{-20}$ including
+final rounding at scale $10^{22}$.
+For each control point the script checks the sum of absolute
+multipliers on these entries is below two. It pads the
+remainder by at least $2\cdot10^{-18}$ in every coordinate,
+including the final conversion to integers.
+
+\paragraph{The two tails.}
+For $z\le2^{-20}$ divide by $\sqrt z$. The leading term in
+each entry is $4^{-h}c_0 z^{\alpha-h-1/2}$ and the true value
+is between this term and $1-2^{-20}$ times this term, by the
+scaled integral. Use the leading term at $2^{-20}$ as the
+center of the box. When its exponent is positive use its full
+value as the radius, and otherwise use $2^{-20}$ times the
+center. Allow a further $10^{-18}$ for rounding.
+
+For $z\ge64$ set $y=1/z$, subtract one in the first nine
+coordinates and divide all entries by $y$. Take the binomial
+expansion of $(1-t)_+^\gamma$ through degree $12-h$ and
+integrate with $t=yY_\alpha$. This gives a polynomial of degree
+eleven after the normalization above, including the factor
+$1/4$ for $W$. The error is bounded by
+\[
+ 16(\alpha)_{13-h} y^{12},
+ \qquad (\alpha)_d=\alpha(\alpha+1)\cdots(\alpha+d-1).
+\]
+Indeed the pointwise binomial remainder is bounded by
+$16t^{13-h}$ on the positive half-line.
+For $0<\gamma\le3$ the absolute coefficient sum through degree
+three is at most eight. All subsequent coefficients have one
+sign and their sum cancels the first four at one.
+This handles $t\le1$ and bounds the polynomial for $t>1$.
+Convert the degree-eleven polynomial to Bernstein form on
+$[0,1/64]$. Take the constant endpoint exactly and allow the
+maximum error at all other control points, using
+$(64y)^{12}\le1-(1-64y)^{11}$.
+Two units at scale $10^{22}$ suffice for rounding in this
+last rational calculation.
+\end{proof}
+
+\subsection{The radial estimate}
+\begin{proof}[Proof of Lemma~\ref{lem:row}]
+Hold $z$ fixed. In the integral $s\int K_2(r,dr')P_u(r'/r)$,
+each power $(r'/r)^{-i}$ contributes $s^{1-i}U_i$. The coefficients
+of these powers for $i=-1,0,1,2,3$ are respectively
+\[
+ 0.7,\quad -1.6-1.5g+a^2/2,\quad 3.6+2g-a^2,\quad
+ -2.2+(a^2-g)/2,\quad 0.5 .
+\]
+Collecting the value at $s=1$ and the difference gives exactly
+$M-(1-s)\Delta$ in the notation of the last two lemmas. Hence
+\begin{align*}
+ L_T&=G-V_{1,1.5}+(1-s)A_T,\\
+ L_B&=G-V_{0,1.2}+(1-\beta)(V_{2,1.2}-M)+(1-s)A_B .
+\end{align*}
+Use Lemma~\ref{lem:centerstar} on the constant terms and
+Lemma~\ref{lem:fiveslopes} on the corrections. Since
+$(1-s)V_{1,2}=\xi_0 W$, subtraction of the coefficients $\alpha$
+and $\Phi(u)$ with $\xi=\xi_0$ leaves the two stated margins.
+Finally both coefficients are increasing in $\xi$, because
+$0.989+0.8\beta-(1-\beta)g\ge0.989+0.8(0.365)-0.635(2.015)>0$.
+Clipping $\xi_0$ at five thus preserves the inequalities.
+\end{proof}
