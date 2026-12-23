@@ -14,7 +14,7 @@ At correlation $-0.8$, the minimum expected inner product for five outputs is ab
 
 ## The result
 
-Let $m\ge k\ge5$ and $0<s<1$. Take independent standard Gaussian vectors $X,Z$ in $\mathbb R^m$ and put $Y=-sX+\sqrt{1-s^2}\,Z$. For any $k\times m$ matrix $J$ with orthonormal rows, write $P_J(x)=Jx/\lVert Jx\rVert$. Every measurable map $F$ into the closed unit ball in $\mathbb R^k$ satisfies
+Let $m\ge k\ge5$ and $0<s<1$. Take independent standard Gaussian vectors $X,Z$ in $\mathbb R^m$ and put $Y=-sX+\sqrt{1-s^2}Z$. For any $k\times m$ matrix $J$ with orthonormal rows, write $P_J(x)=Jx/\lVert Jx\rVert$. Every measurable map $F$ into the closed unit ball in $\mathbb R^k$ satisfies
 
 $$
 \mathbb E\big[F(X)\cdot F(Y)\big]
@@ -28,7 +28,7 @@ $$
 
 $$
 \inf_J \mathbb E\lVert F(X)-P_J(X)\rVert^2
-\ \le\ C_{k,s}\, D^{k/(k+1)} .
+\ \le\ C_{k,s} D^{k/(k+1)} .
 $$
 
 The exponent is sharp. The constant is independent of the number of input coordinates. [Theorem 1.1](paper/introduction.tex) gives the uniform two-term estimate as the correlation varies, including the approach to $-1$.

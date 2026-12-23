@@ -75,7 +75,7 @@ The projection formula in [Hwang et al., Proposition 7.17](https://arxiv.org/abs
 
 $$
 f_k(s)=a_k s\sum_{n=0}^{\infty}
-\frac{(1/2)_n^2\,s^{2n}}{(1+k/2)_n\,n!},
+\frac{(1/2)_n^2 s^{2n}}{(1+k/2)_n n!},
 \qquad
 a_k=\frac{2\Gamma((k+1)/2)^2}{k\Gamma(k/2)^2},
 $$
