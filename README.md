@@ -2,6 +2,8 @@
 
 **Tyler Mills**  ·  Mathematical preprint  ·  v1.0.0  ·  23 December 2026
 
+[![DOI 10.5281/zenodo.25589762](https://zenodo.org/badge/DOI/10.5281/zenodo.25589762.svg)](https://doi.org/10.5281/zenodo.25589762)
+
 [**Read the paper**](negative-borell.pdf) &nbsp;·&nbsp; [Reader’s guide](GUIDE.md) &nbsp;·&nbsp; [Verify the computations](VERIFICATION.md) &nbsp;·&nbsp; [LaTeX source](paper/negative-borell.tex) &nbsp;·&nbsp; [Cite](CITATION.cff)
 
 **How far apart can one function send two negatively correlated Gaussian inputs?** Imagine receiving eight numbers and having to return a point in the five-dimensional unit ball. You may use all eight numbers, mix them nonlinearly, or ignore some. Apply the same rule to both inputs and measure the squared distance between the outputs.
