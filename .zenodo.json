@@ -1,0 +1,22 @@
+{
+  "title": "The negative vector-valued Borell inequality in dimensions five and higher",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Mills, Tyler"
+    }
+  ],
+  "description": "<p>The paper studies functions from a Gaussian space into the Euclidean unit ball at negative correlation. For output dimension at least five and input dimension at least the output dimension, it characterizes the minimizers of noise stability as normalized orthogonal projections and proves a quantitative stability estimate. The archive includes the programs used to check the finite inequalities in Appendices A–E. Those checks cover part of the argument.</p><p><a href=\"https://github.com/shredtime/negative-borell/blob/v1.0.0/negative-borell.pdf\">Read the preprint (PDF)</a>. This preprint has not undergone independent peer review. The contribution statement describes the use of AI assistance.</p><p>The paper and explanatory text are licensed under CC BY 4.0. The accompanying original code is licensed under Apache 2.0. See LICENSE.md for details.</p>",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "Gaussian noise stability",
+    "vector-valued Borell inequality",
+    "spherical harmonics",
+    "quantitative stability",
+    "computer-assisted proof"
+  ]
+}

@@ -61,3 +61,7 @@ The eight programs check finite inequalities used in Appendices A–E. The [veri
 ---
 
 **Review status** &nbsp; This is a computer-assisted preprint awaiting independent peer review. The programs do not verify the entire proof. See the [contribution statement](CONTRIBUTIONS.md) for the role of AI assistance and [citation metadata](CITATION.cff) for attribution.
+
+## Licenses
+
+The preprint, figures and explanatory text use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The original code uses [Apache 2.0](LICENSES/Apache-2.0.txt). See [license scope and attribution](LICENSE.md).

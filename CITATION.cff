@@ -1,24 +1,31 @@
-cff-version: "1.2.0"
-message: "Please cite the preprint for the mathematical results. For a computational replay, also identify the version of the verification programs."
-title: "Verification programs for The negative vector-valued Borell inequality in dimensions five and higher"
+cff-version: 1.2.0
+message: Please cite the preprint for the mathematical results. For the accompanying verification code, include
+  the repository version.
+title: Verification programs for The negative vector-valued Borell inequality in dimensions five and higher
 type: software
 authors:
-  - given-names: "Tyler"
-    family-names: "Mills"
+- given-names: Tyler
+  family-names: Mills
 version: "1.0.0"
 keywords:
-  - "Gaussian noise stability"
-  - "vector-valued Borell inequality"
-  - "spherical harmonics"
-  - "quantitative stability"
-  - "computer-assisted proof"
+- Gaussian noise stability
+- vector-valued Borell inequality
+- spherical harmonics
+- quantitative stability
+- computer-assisted proof
+date-released: '2026-12-24'
+repository-code: https://github.com/shredtime/negative-borell
+license: Apache-2.0
 preferred-citation:
   type: article
   status: preprint
-  title: "The negative vector-valued Borell inequality in dimensions five and higher"
+  title: The negative vector-valued Borell inequality in dimensions five and higher
   authors:
-    - given-names: "Tyler"
-      family-names: "Mills"
+  - given-names: Tyler
+    family-names: Mills
   year: 2026
+  date-published: '2026-12-23'
   version: "1.0.0"
-  filename: "negative-borell.pdf"
+  filename: negative-borell.pdf
+  license: CC-BY-4.0
+  url: https://github.com/shredtime/negative-borell/blob/v1.0.0/negative-borell.pdf
